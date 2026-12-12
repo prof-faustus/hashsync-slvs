@@ -1,5 +1,13 @@
 # Development status
 
+## Kilobyte implementation
+
+The megabyte SLVS construction did not meet the required size budget. Current development uses HS1 one-use hash chains with a checksum and native-opcode verification.
+
+Implemented and locally tested: 2,176-byte signatures with a 7,782-byte complete example transaction; an alternative 1,024-byte signature with a 20,955-byte example transaction; persistent one-use state, Merkle successors, private identity certificates and exact byte-budget gates. See [the current guide](docs/HS1_GUIDE.md) and [security argument](docs/HS1_SECURITY.md).
+
+The complete example includes the successor verifier and transaction framing. Native transaction-output binding, production interpreter validation, quantum-security reduction and anti-rollback signer deployment remain open. The older SLVS work below is preserved as research history.
+
 ## Completed and tested locally
 
 1. Preserve v1/C2 source and bytecode for exact comparison.

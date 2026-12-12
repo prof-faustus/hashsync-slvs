@@ -1,4 +1,4 @@
-name: SLVS regression suite
+name: HashSync regression suite
 on:
   push:
   pull_request:
@@ -29,3 +29,8 @@ jobs:
       - run: python redteam/crypto_hash_expansion.py
       - run: python redteam/crypto_reduced_round_control.py
       - run: python examples/identity_transition.py
+      - run: python tests_ots.py
+      - run: python -m unittest tests_ots_script -v
+      - run: python -m unittest tests_ots_state -v
+      - run: python -O -m unittest tests_ots_script tests_ots_state -v
+      - run: python examples/kilobyte_workflow.py

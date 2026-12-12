@@ -1,0 +1,85 @@
+{
+  "source_base": "7198145b28fd2dee80d47aabadeceb9845858e52",
+  "command": "python examples/kilobyte_workflow.py",
+  "exit_code": 0,
+  "profiles": [
+    {
+      "profile": "HS1-4",
+      "status": "passed",
+      "signature_bytes": 2176,
+      "public_key_bytes": 32,
+      "fixed_key_verifier_bytes": 4999,
+      "rolling_verifier_bytes": 5413,
+      "successor_verifier_bytes": 5413,
+      "unlocking_script_bytes": 2305,
+      "supporting_unlock_bytes": 129,
+      "transaction_framing_bytes": 64,
+      "one_input_one_successor_output_bytes": 7782,
+      "merkle_depth": 1,
+      "application_message_bytes": 218,
+      "local_script_steps": 5114,
+      "peak_logical_stack_bytes": 4607,
+      "peak_stack_items": 15,
+      "elapsed_seconds": 0.029,
+      "checks": [
+        "public_copy",
+        "changed_action_reference_and_script_rejected",
+        "identity_verified",
+        "identity_markers_absent",
+        "one_use_persists_after_reopen",
+        "two_successors",
+        "replay_does_not_rewind",
+        "transaction_size_budget"
+      ],
+      "boundaries": [
+        "Synthetic serialization only; native transaction-output binding and production-node validation remain open.",
+        "Hash-based computational security; tests are not an unconditional quantum-security proof.",
+        "Identity trust and database rollback/copy protection require deployment controls."
+      ]
+    },
+    {
+      "profile": "HS1-9",
+      "status": "passed",
+      "signature_bytes": 1024,
+      "public_key_bytes": 32,
+      "fixed_key_verifier_bytes": 19324,
+      "rolling_verifier_bytes": 19738,
+      "successor_verifier_bytes": 19738,
+      "unlocking_script_bytes": 1153,
+      "supporting_unlock_bytes": 129,
+      "transaction_framing_bytes": 64,
+      "one_input_one_successor_output_bytes": 20955,
+      "merkle_depth": 1,
+      "application_message_bytes": 218,
+      "local_script_steps": 19297,
+      "peak_logical_stack_bytes": 2303,
+      "peak_stack_items": 15,
+      "elapsed_seconds": 0.139,
+      "checks": [
+        "public_copy",
+        "changed_action_reference_and_script_rejected",
+        "identity_verified",
+        "identity_markers_absent",
+        "one_use_persists_after_reopen",
+        "two_successors",
+        "replay_does_not_rewind",
+        "transaction_size_budget"
+      ],
+      "boundaries": [
+        "Synthetic serialization only; native transaction-output binding and production-node validation remain open.",
+        "Hash-based computational security; tests are not an unconditional quantum-security proof.",
+        "Identity trust and database rollback/copy protection require deployment controls."
+      ]
+    }
+  ],
+  "source_sha256": {
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
+    "hashsync_ots_state.py": "4a9a39da4b0a587e4416108d53af2322b61cff8e656f4ccead248817f0cd936e",
+    "tests_ots.py": "6da2bca5393b3602638ebd33cc2a1e2c21c4c8e551e653146ed95fa3bab3ef28",
+    "tests_ots_script.py": "7c147246ead5847f4e7dec22acbc7496f5b69c17f6302c19d0ed2ea24ffcf6a7",
+    "tests_ots_state.py": "8bd7335f297c7f6855accc992e40acb5ea5b927d89a7c6a4ef53df211fb9d447",
+    "examples/kilobyte_workflow.py": "3824cb2a88b93c4808bb3866be2e69c4c4f33739cec7bd85ff854228e1f33214",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf"
+  }
+}

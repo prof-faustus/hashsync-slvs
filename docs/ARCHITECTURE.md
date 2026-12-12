@@ -1,4 +1,6 @@
-# Architecture
+# SLVS research baseline architecture
+
+This document describes the preserved megabyte SLVS profiles. The current kilobyte implementation is documented in [the HS1 guide](HS1_GUIDE.md).
 
 HashSync / SLVS is a research implementation of hash-only, one-use public
 signatures and authenticated application-state succession. Its current guarded

@@ -1,4 +1,6 @@
-# Developer guide
+# SLVS research baseline developer guide
+
+This document describes the preserved megabyte SLVS APIs. Use [the HS1 guide](HS1_GUIDE.md) for the kilobyte signature implementation.
 
 This guide uses the guarded SLVS v2 API at 512 rounds and real generated
 signatures. Python 3.12+ and the standard library are sufficient. The examples

@@ -1,0 +1,48 @@
+{
+  "review_date": "2026-12-12",
+  "source_base": "7198145b28fd2dee80d47aabadeceb9845858e52",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "checks": [
+    {
+      "command": "python -m unittest tests_ots tests_ots_script tests_ots_state -v",
+      "exit_code": 0,
+      "test_methods": 40,
+      "seconds": 2.08
+    },
+    {
+      "command": "python -O -m unittest tests_ots_script tests_ots_state -v",
+      "exit_code": 0,
+      "test_methods": 27,
+      "seconds": 1.639
+    },
+    {
+      "command": "python examples/kilobyte_workflow.py",
+      "exit_code": 0,
+      "receipt": "examples/kilobyte_workflow-check.json"
+    },
+    {
+      "check": "HS1_GUIDE first two executable Python blocks",
+      "passed": true
+    },
+    {
+      "check": "Relative links in changed documentation",
+      "count": 107,
+      "passed": true
+    },
+    {
+      "check": "git diff --check",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
+    "hashsync_ots_state.py": "4a9a39da4b0a587e4416108d53af2322b61cff8e656f4ccead248817f0cd936e",
+    "tests_ots.py": "6da2bca5393b3602638ebd33cc2a1e2c21c4c8e551e653146ed95fa3bab3ef28",
+    "tests_ots_script.py": "7c147246ead5847f4e7dec22acbc7496f5b69c17f6302c19d0ed2ea24ffcf6a7",
+    "tests_ots_state.py": "8bd7335f297c7f6855accc992e40acb5ea5b927d89a7c6a4ef53df211fb9d447",
+    "examples/kilobyte_workflow.py": "3824cb2a88b93c4808bb3866be2e69c4c4f33739cec7bd85ff854228e1f33214",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf"
+  },
+  "scope": "Functional tests, local interpreter and synthetic serialized transaction sizes; not a quantum-security proof or production-node validation."
+}
