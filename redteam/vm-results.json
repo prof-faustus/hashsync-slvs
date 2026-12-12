@@ -1,0 +1,47 @@
+{
+  "differential": {
+    "positive_script_checks": 48,
+    "mutated_signature_checks": 288
+  },
+  "merkle_directions": {
+    "direction_encodings_tested": 1024
+  },
+  "vm_observations": {
+    "unsupported_inactive_opcodes_accepted": [
+      "0x65",
+      "0x66",
+      "0xff"
+    ],
+    "num2bin_program_bytes": 7,
+    "num2bin_output_bytes": 16777216,
+    "num2bin_steps": 3
+  },
+  "parameter_boundary": {
+    "reference_rounds_3": "accepted",
+    "compiler_rounds_3": "power-of-two rounds"
+  },
+  "full_profile_resources": [
+    {
+      "profile": "v1",
+      "script_bytes": 3407730,
+      "signature_bytes": 5214376,
+      "steps": 1942888,
+      "max_stack_items": 5647,
+      "compiler_reported_max_stack_items": 5646,
+      "largest_stack_item_bytes": 7631001,
+      "max_logical_stack_bytes": 33635933,
+      "seconds": 9.101
+    },
+    {
+      "profile": "C2",
+      "script_bytes": 3524909,
+      "signature_bytes": 2789544,
+      "steps": 2032396,
+      "max_stack_items": 5645,
+      "compiler_reported_max_stack_items": 5645,
+      "largest_stack_item_bytes": 4194304,
+      "max_logical_stack_bytes": 31203241,
+      "seconds": 12.391
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "profile": "v1",
+    "script_bytes": 3407730,
+    "signature_bytes": 5214376,
+    "steps": 1942888,
+    "max_stack_items": 5647,
+    "max_items_pc": 3143738,
+    "compiler_reported_max_stack_items": 5646,
+    "largest_stack_item_bytes": 7631001,
+    "max_logical_stack_bytes": 33635933,
+    "seconds": 9.685,
+    "changed_message_error": "EQUALVERIFY failed at 3407729",
+    "changed_message_seconds": 9.665
+  },
+  {
+    "profile": "C2",
+    "script_bytes": 3524909,
+    "signature_bytes": 2789544,
+    "steps": 2032396,
+    "max_stack_items": 5645,
+    "max_items_pc": 3112235,
+    "compiler_reported_max_stack_items": 5645,
+    "largest_stack_item_bytes": 4194304,
+    "max_logical_stack_bytes": 31203263,
+    "seconds": 13.554,
+    "changed_message_error": "EQUALVERIFY failed at 3524908",
+    "changed_message_seconds": 13.78
+  }
+]

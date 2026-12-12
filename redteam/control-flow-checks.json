@@ -1,0 +1,72 @@
+{
+  "review_date": "2026-12-11",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "source_sha256": {
+    "api.py": "6a5e34c4b896afd3da5e156593ba9c524a20ceb11bb5753d5e61652b3885fb85",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf",
+    "compact.py": "17e909b07bf3c98a29c320b4a9306b64e60f906fae2078cf84864c7b7f143daf",
+    "compact_v2.py": "da9ca75cb9e4366fec7fb82be5621bd55428227367060dd2b9c5a81bf21ccf8d",
+    "identity.py": "545e2a128132241ee1596e3794ba74bd03d76406a1fd24d70d124849c3eb30ef",
+    "redteam/crypto_hash_expansion.py": "b379debad17ce43128d9cc252f9ee7728ef5b733f570dc5565b64739539c280b",
+    "redteam/crypto_reduced_round_control.py": "9c6d56e7c7f5f88931a5d64eb3626dcdb23f0a09acf6fbf67d851ce1b84654da",
+    "redteam/test_state_attacks.py": "9923566bb020135c2bc8dc5a185172da6fe23c1ab01e3807beb46a312de07a04",
+    "redteam/test_vm_attacks.py": "7784201691da09800743d93ab1d7b680508f70f31a349043317713cf27291aef",
+    "seedlock.py": "7fd398ea6da423a91c57cb4e9fd31c55c72e66904945e47bdbd2bb76e4bd75fa",
+    "seedlock_v2.py": "80aa8331ef7144f7b1e02bf05b6f13b3904dfe9d14334917961b42beb76668de",
+    "state.py": "2158a1ccdb3844e8f2315f2d848f6cc731d8b34ecca743fb080ccf373861d13e",
+    "tests.py": "bb4c8e35632456f8828046b4cdc7c28aef2e10721db3dedc8d720fcea1cd510f",
+    "tests_application.py": "55df5e10f79c71388cf36372c5f8e695663d3b42be296a226f520ccd3bb3d71d",
+    "tests_cli.py": "e6068d8ff48a7137c8930ef062b15fb0e364e486b2fa69a28650b5088ee25765",
+    "tests_dev.py": "f551803a179edca1f63acba202f2cba16d1027cf196a6b5103c70bef8524f88f",
+    "tests_identity.py": "aef1c1d8560a94aa3091352376b992cd4914f9cb14860d2485dea847780bf7e7",
+    "tests_profiles.py": "a3837dd084aa1f4f978b1f1277b263f0b459b7d737ea2a2b6764a5468fb797c5",
+    "tests_vm.py": "bafbfd92d199c2acfb331bae690fe1b086410b007c3a464831528308c409cf4f",
+    "tests_vm_hardened.py": "cea8faf8044ee539e458e47917465566cddf1a3c4df1f05a6cefb0341a5841bf"
+  },
+  "checks": [
+    {
+      "command": "python tests_vm.py",
+      "exit_code": 0,
+      "seconds": 0.115,
+      "log": "redteam/control-flow-checks/01.log"
+    },
+    {
+      "command": "python -O tests_vm.py",
+      "exit_code": 0,
+      "seconds": 0.215,
+      "log": "redteam/control-flow-checks/02.log"
+    },
+    {
+      "command": "python tests_vm_hardened.py",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "log": "redteam/control-flow-checks/03.log"
+    },
+    {
+      "command": "python -O tests_vm_hardened.py",
+      "exit_code": 0,
+      "seconds": 0.315,
+      "log": "redteam/control-flow-checks/04.log"
+    },
+    {
+      "command": "python tests_profiles.py",
+      "exit_code": 0,
+      "seconds": 90.487,
+      "log": "redteam/control-flow-checks/05.log"
+    },
+    {
+      "command": "python redteam/test_vm_attacks.py",
+      "exit_code": 0,
+      "seconds": 45.737,
+      "log": "redteam/control-flow-checks/06.log"
+    }
+  ],
+  "post_test_formatting": [
+    {
+      "path": "seedlock_v2.py",
+      "change": "Remove one surplus blank line at end of file; parsed AST unchanged",
+      "tested_sha256": "80aa8331ef7144f7b1e02bf05b6f13b3904dfe9d14334917961b42beb76668de",
+      "release_sha256": "833edae948c1f6c77a7f1555d3aa95669b13935a85918284def3126c09c5f6d6"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "v2",
+    "rounds": 512,
+    "signature_bytes": 5214376,
+    "fixed_verifier_bytes": 3721143,
+    "steps": 2256237,
+    "logical_stack_bytes": 33635971,
+    "largest_item_bytes": 7631039,
+    "stack_items": 5647,
+    "sign_seconds": 1.823,
+    "script_seconds": 12.563
+  },
+  {
+    "profile": "C3",
+    "rounds": 512,
+    "signature_bytes": 2789544,
+    "fixed_verifier_bytes": 3840370,
+    "steps": 2347793,
+    "logical_stack_bytes": 31203295,
+    "largest_item_bytes": 4194304,
+    "stack_items": 5645,
+    "sign_seconds": 1.402,
+    "script_seconds": 16.126
+  }
+]

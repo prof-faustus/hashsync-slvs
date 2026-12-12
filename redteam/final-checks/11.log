@@ -1,0 +1,15 @@
+test_canonical_path_and_bytes_validation_precedes_verification (redteam.test_state_attacks.StateAttackTests.test_canonical_path_and_bytes_validation_precedes_verification) ... ok
+test_implicit_transaction_mode_is_rejected_before_signing (redteam.test_state_attacks.StateAttackTests.test_implicit_transaction_mode_is_rejected_before_signing) ... ok
+test_modified_action_fails_without_advancing_state (redteam.test_state_attacks.StateAttackTests.test_modified_action_fails_without_advancing_state) ... ok
+test_open_caller_transaction_cannot_release_uncommitted_signature (redteam.test_state_attacks.StateAttackTests.test_open_caller_transaction_cannot_release_uncommitted_signature) ... ok
+test_signer_snapshots_key_and_message_before_reservation_and_signing (redteam.test_state_attacks.StateAttackTests.test_signer_snapshots_key_and_message_before_reservation_and_signing) ... ok
+test_state_acceptance_does_not_adopt_callers_open_transaction (redteam.test_state_attacks.StateAttackTests.test_state_acceptance_does_not_adopt_callers_open_transaction) ... ok
+test_unsigned_reference_requires_trusted_event_adapter (redteam.test_state_attacks.StateAttackTests.test_unsigned_reference_requires_trusted_event_adapter) ... ok
+test_v2_suite_and_cross_profile_consumption (redteam.test_state_attacks.StateAttackTests.test_v2_suite_and_cross_profile_consumption) ... ok
+test_v2_transition_uses_v2_membership_and_message_domains (redteam.test_state_attacks.StateAttackTests.test_v2_transition_uses_v2_membership_and_message_domains) ... ok
+test_verified_root_cannot_be_replaced_by_concurrent_buffer_mutation (redteam.test_state_attacks.StateAttackTests.test_verified_root_cannot_be_replaced_by_concurrent_buffer_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 17.302s
+
+OK

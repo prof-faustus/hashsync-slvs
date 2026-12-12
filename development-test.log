@@ -1,0 +1,55 @@
+PASS C2 full 512-round reference verification
+PASS C2 exact wire size
+PASS C2 rejects changed message
+PASS C2 rejects wrong public key
+PASS v1 rejects C2 signature
+PASS C2 rejects noncanonical signature length
+PASS C2 rejects noncanonical signature length
+PASS C2 rejects mutation at byte 0
+PASS C2 rejects mutation at byte 40
+PASS C2 rejects mutation at byte 168
+PASS C2 rejects mutation at byte 672
+PASS C2 rejects mutation at byte 752
+PASS C2 rejects mutation at byte 331944
+PASS C2 rejects mutation at byte 2789543
+PASS C2 no CHECKSIG/CHECKMULTISIG opcodes
+PASS C2 full 512-round native-opcode local interpreter
+PASS C2 full Script rejects changed message
+PASS C2 full Script rejects wrong public key
+{
+  "rounds": 512,
+  "signature_bytes": 2789544,
+  "signature_reduction_pct": 46.5028,
+  "verifier_script_bytes": 3524909,
+  "compile_seconds": 0.539,
+  "reference_sign_seconds": 1.238,
+  "reference_verify_seconds": 0.628,
+  "local_script_verify_seconds": 8.219,
+  "executed_script_steps": 2032396,
+  "script_sha256": "e199ab8c0f635e102797dd92a604910edf33ed5252d205496f226d8e2f2d7ca3"
+}
+PASS C2 fixed-key Script agrees at 1 test rounds
+PASS C2 rejects v1 wire at 1 test rounds
+PASS C2 fixed-key Script agrees at 4 test rounds
+PASS C2 rejects v1 wire at 4 test rounds
+PASS C2 fixed-key Script agrees at 8 test rounds
+PASS C2 rejects v1 wire at 8 test rounds
+PASS C2 rolling Script accepts signed transition
+PASS C2 rolling Script rejects changed prior
+PASS C2 rolling Script rejects changed policy
+PASS C2 rolling Script rejects changed successor root
+PASS C2 rolling Script rejects changed action
+PASS C2 rolling Script rejects changed path
+PASS C2 rolling Script rejects changed signature
+PASS C2 rolling Script rejects changed key
+PASS durable signer releases valid full-profile signature
+PASS consumed key remains blocked after reopening database
+PASS failed signing attempt still consumes key
+PASS concurrent signing race admits exactly one signature
+PASS winning concurrent signature verifies
+PASS observed action substitution rejected before first-seen update
+PASS first valid observed transition accepted
+PASS exact replay is idempotent
+PASS different valid branch cannot replace accepted transition
+PASS successor authorisation advances to freshly generated tree
+PASS historical exact replay remains idempotent across restart

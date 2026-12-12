@@ -1,0 +1,30 @@
+name: SLVS regression suite
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests_vm.py
+      - run: python -O tests_vm.py
+      - run: python tests.py
+      - run: python tests_dev.py
+      - run: python tests_vm_hardened.py
+      - run: python -O tests_vm_hardened.py
+      - run: python tests_profiles.py
+      - run: python tests_identity.py
+      - run: python tests_application.py
+      - run: python tests_cli.py
+      - run: python -m unittest redteam.test_state_attacks -v
+      - run: python redteam/test_vm_attacks.py
+      - run: python redteam/crypto_hash_expansion.py
+      - run: python redteam/crypto_reduced_round_control.py

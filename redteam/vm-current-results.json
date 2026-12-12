@@ -1,0 +1,21 @@
+{
+  "differential": {
+    "positive_script_checks": 48,
+    "mutated_signature_checks": 288
+  },
+  "merkle_directions": {
+    "direction_encodings_tested": 1024
+  },
+  "vm_observations": {
+    "unsupported_inactive_opcodes_accepted": [
+      "0xff"
+    ],
+    "num2bin_program_bytes": 7,
+    "num2bin_output_bytes": 16777216,
+    "num2bin_steps": 3
+  },
+  "parameter_boundary": {
+    "reference_rounds_3": "accepted",
+    "compiler_rounds_3": "power-of-two rounds"
+  }
+}

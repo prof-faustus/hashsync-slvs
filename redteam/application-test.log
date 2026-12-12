@@ -1,0 +1,8 @@
+test_context_and_compiler_inputs (__main__.ApplicationTests.test_context_and_compiler_inputs) ... ok
+test_reduced_profile_rejected_by_pinned_api (__main__.ApplicationTests.test_reduced_profile_rejected_by_pinned_api) ... ok
+test_reference_policy_replay_and_conflict (__main__.ApplicationTests.test_reference_policy_replay_and_conflict) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.271s
+
+OK

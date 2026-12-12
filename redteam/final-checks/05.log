@@ -1,0 +1,38 @@
+PASS full 512-round reference verification
+PASS full signature cannot authenticate a changed message
+PASS wrong verification key rejected
+PASS wire mutation at byte 0 rejected
+PASS wire mutation at byte 40 rejected
+PASS wire mutation at byte 168 rejected
+PASS wire mutation at byte 672 rejected
+PASS wire mutation at byte 752 rejected
+PASS wire mutation at byte 5214375 rejected
+PASS deterministic full bytecode build
+PASS no CHECKSIG/CHECKMULTISIG opcodes
+PASS full native-opcode bytecode accepted by local stack interpreter
+PASS full bytecode rejects copied signature on changed message
+PASS archived signature remains publicly verifiable
+PASS independent offline identity certificate
+PASS modified identity certificate rejected
+PASS full 512-round rolling-Merkle native-opcode template
+PASS full rolling template rejects substituted successor root
+PASS small-profile rolling template accepts genuine fields
+PASS rolling template rejects changed prior reference
+PASS rolling template rejects changed policy
+PASS rolling template rejects changed successor root
+PASS rolling template rejects changed action
+PASS rolling template rejects changed Merkle path
+PASS rolling template rejects changed signature
+PASS rolling template rejects changed verification key
+PASS 36 independent MPC opening checks
+{
+  "rounds": 512,
+  "signature_bytes": 5214376,
+  "verifier_script_bytes": 3407730,
+  "transition_script_bytes": 3408391,
+  "reference_sign_seconds": 1.646,
+  "reference_verify_seconds": 0.841,
+  "local_script_verify_seconds": 10.251,
+  "executed_script_steps": 1942888,
+  "script_sha256": "f015746a67bce9bf533028f3a58150c389a33b857fdfead35218bed4c9bd5ce7"
+}

@@ -1,0 +1,75 @@
+PASS exact prefix encoding 0 T
+PASS exact prefix encoding 40 T
+PASS exact prefix encoding 55 T
+PASS exact prefix encoding 56 T
+PASS exact prefix encoding 64 T
+PASS exact prefix encoding 128 T
+PASS exact prefix encoding 4800 T
+PASS exact prefix encoding 0 C
+PASS exact prefix encoding 40 C
+PASS exact prefix encoding 55 C
+PASS exact prefix encoding 56 C
+PASS exact prefix encoding 64 C
+PASS exact prefix encoding 128 C
+PASS exact prefix encoding 4800 C
+PASS exact prefix encoding 0 N
+PASS exact prefix encoding 40 N
+PASS exact prefix encoding 55 N
+PASS exact prefix encoding 56 N
+PASS exact prefix encoding 64 N
+PASS exact prefix encoding 128 N
+PASS exact prefix encoding 4800 N
+PASS exact prefix encoding 0 V
+PASS exact prefix encoding 40 V
+PASS exact prefix encoding 55 V
+PASS exact prefix encoding 56 V
+PASS exact prefix encoding 64 V
+PASS exact prefix encoding 128 V
+PASS exact prefix encoding 4800 V
+PASS components already diverge in their first compression block
+PASS v1 bytecode remains exact
+PASS C2 bytecode remains exact
+PASS legacy verifier rejects new profile False
+PASS new verifier rejects legacy profile False
+PASS pinned API rejects reduced-round signature False
+PASS legacy verifier rejects new profile True
+PASS new verifier rejects legacy profile True
+PASS pinned API rejects reduced-round signature True
+PASS full-profile reference verification False
+PASS changed message rejected False
+PASS full-profile fixed-key Script False
+PASS pinned API accepts full v2 signature
+PASS fixed-key Script rejects unrelated signing key
+PASS full-profile reference verification True
+PASS changed message rejected True
+PASS full-profile fixed-key Script True
+PASS full-profile v2 rolling transition
+PASS v2 template rejects changed prior
+PASS v2 template rejects changed successor root
+PASS v2 template rejects changed action
+[
+  {
+    "profile": "v2",
+    "rounds": 512,
+    "signature_bytes": 5214376,
+    "fixed_verifier_bytes": 3721143,
+    "steps": 2256237,
+    "logical_stack_bytes": 33635971,
+    "largest_item_bytes": 7631039,
+    "stack_items": 5647,
+    "sign_seconds": 1.657,
+    "script_seconds": 11.455
+  },
+  {
+    "profile": "C3",
+    "rounds": 512,
+    "signature_bytes": 2789544,
+    "fixed_verifier_bytes": 3840370,
+    "steps": 2347793,
+    "logical_stack_bytes": 31203293,
+    "largest_item_bytes": 4194304,
+    "stack_items": 5645,
+    "sign_seconds": 1.278,
+    "script_seconds": 14.719
+  }
+]

@@ -1,0 +1,12 @@
+test_expected_context_is_mandatory (__main__.IdentityTests.test_expected_context_is_mandatory) ... ok
+test_identity_data_absent_from_transition (__main__.IdentityTests.test_identity_data_absent_from_transition) ... ok
+test_mutable_inputs_are_snapshotted (__main__.IdentityTests.test_mutable_inputs_are_snapshotted) ... ok
+test_path_validation (__main__.IdentityTests.test_path_validation) ... ok
+test_signed_fields_cannot_be_changed (__main__.IdentityTests.test_signed_fields_cannot_be_changed) ... ok
+test_two_independent_issuer_keys (__main__.IdentityTests.test_two_independent_issuer_keys) ... ok
+test_validity_boundaries (__main__.IdentityTests.test_validity_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.645s
+
+OK

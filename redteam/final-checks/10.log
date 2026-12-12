@@ -1,0 +1,10 @@
+test_bad_keys_parameters_and_conflicting_modes_fail_before_compile (__main__.CommandLineTests.test_bad_keys_parameters_and_conflicting_modes_fail_before_compile) ... ok
+test_default_is_full_v2_with_explicit_trusted_key (__main__.CommandLineTests.test_default_is_full_v2_with_explicit_trusted_key) ... ok
+test_explicit_small_self_test_checks_genuine_and_changed_messages (__main__.CommandLineTests.test_explicit_small_self_test_checks_genuine_and_changed_messages) ... ok
+test_no_silent_dynamic_owner_mode (__main__.CommandLineTests.test_no_silent_dynamic_owner_mode) ... ok
+test_reduced_profile_requires_explicit_opt_in (__main__.CommandLineTests.test_reduced_profile_requires_explicit_opt_in) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.719s
+
+OK

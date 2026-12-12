@@ -1,0 +1,14 @@
+test_disabled_conditionals_fail_in_dead_branches (__main__.InterpreterLimitTests.test_disabled_conditionals_fail_in_dead_branches) ... ok
+test_huge_num2bin_rejected_before_allocation (__main__.InterpreterLimitTests.test_huge_num2bin_rejected_before_allocation) ... ok
+test_initial_and_duplicated_stack_budget (__main__.InterpreterLimitTests.test_initial_and_duplicated_stack_budget) ... ok
+test_limit_types_and_script_type (__main__.InterpreterLimitTests.test_limit_types_and_script_type) ... ok
+test_numeric_and_step_budgets (__main__.InterpreterLimitTests.test_numeric_and_step_budgets) ... ok
+test_peak_accounting_including_swap (__main__.InterpreterLimitTests.test_peak_accounting_including_swap) ... ok
+test_push_and_concat_limits (__main__.InterpreterLimitTests.test_push_and_concat_limits) ... ok
+test_script_size_gate (__main__.InterpreterLimitTests.test_script_size_gate) ... ok
+test_total_budget_checked_before_num2bin (__main__.InterpreterLimitTests.test_total_budget_checked_before_num2bin) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

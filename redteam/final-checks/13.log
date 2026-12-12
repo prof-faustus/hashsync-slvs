@@ -1,0 +1,55 @@
+{
+  "status": "structural factorisation verified",
+  "checks": [
+    {
+      "test": "SHA256 implementation cross-check",
+      "cases": 12,
+      "passed": true
+    },
+    {
+      "test": "c2_view",
+      "output_bits": 512,
+      "common_prefix_state_bits": 256,
+      "absorbed_prefix_bytes": 4800,
+      "fixed_tail_bytes": 9,
+      "free_prefix_bottleneck_applies": true,
+      "passed": true
+    },
+    {
+      "test": "merkle_node",
+      "output_bits": 512,
+      "common_prefix_state_bits": 256,
+      "absorbed_prefix_bytes": 128,
+      "fixed_tail_bytes": 9,
+      "free_prefix_bottleneck_applies": true,
+      "passed": true
+    },
+    {
+      "test": "long_challenge",
+      "output_bits": 1024,
+      "common_prefix_state_bits": 256,
+      "absorbed_prefix_bytes": 16384,
+      "fixed_tail_bytes": 9,
+      "free_prefix_bottleneck_applies": true,
+      "passed": true
+    },
+    {
+      "test": "short_seed_tag",
+      "output_bits": 896,
+      "common_prefix_state_bits": 256,
+      "absorbed_prefix_bytes": 0,
+      "fixed_tail_bytes": 49,
+      "free_prefix_bottleneck_applies": false,
+      "passed": true
+    },
+    {
+      "test": "message-boundary continuation",
+      "prefix_bytes": 256,
+      "state_bits": 256,
+      "challenge_bits": 1024,
+      "passed": true,
+      "collision_found": false,
+      "forgery_demonstrated": false
+    }
+  ]
+}

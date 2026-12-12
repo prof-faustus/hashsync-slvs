@@ -1,0 +1,3 @@
+compile 0.531 {'max_stack_items': 5646, 'opcode_counts': {'DUP': 9469, 'SIZE': 3, 'ROLL': 83244, 'NUMEQUALVERIFY': 514, 'DROP': 10831, 'PICK': 38159, 'SPLIT': 7958, 'CAT': 648771, 'BIN2NUM': 1, 'MOD': 512, 'DIV': 512, 'XOR': 9497, 'NUMEQUAL': 6144, 'IF': 6144, 'ELSE': 6144, 'ENDIF': 6144, 'OVER': 313348, 'SHA256': 313348, 'NIP': 4097, 'EQUALVERIFY': 1027, 'EQUAL': 512, 'AND': 5941, 'OR': 324, 'INVERT': 1309, 'RSHIFT': 1500, 'LSHIFT': 1500, 'NUM2BIN': 1}, 'script_bytes': 3407730}
+script verify True 1942888 seconds 5.755
+changed message False EQUALVERIFY failed at 3407729

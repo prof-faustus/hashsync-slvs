@@ -1,0 +1,42 @@
+{
+  "status": "expected reduced-round control accepted",
+  "rounds": 4,
+  "attempts": 2,
+  "opening_checks": [
+    {
+      "round": 0,
+      "bad_party": 0,
+      "accepted_openings": [
+        1,
+        2
+      ]
+    },
+    {
+      "round": 1,
+      "bad_party": 1,
+      "accepted_openings": [
+        0,
+        2
+      ]
+    },
+    {
+      "round": 2,
+      "bad_party": 2,
+      "accepted_openings": [
+        0,
+        1
+      ]
+    },
+    {
+      "round": 3,
+      "bad_party": 0,
+      "accepted_openings": [
+        1,
+        2
+      ]
+    }
+  ],
+  "target_private_key_known": false,
+  "sign_function_called": false,
+  "default_512_round_profile_accepts": false
+}
