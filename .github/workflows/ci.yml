@@ -28,3 +28,4 @@ jobs:
       - run: python redteam/test_vm_attacks.py
       - run: python redteam/crypto_hash_expansion.py
       - run: python redteam/crypto_reduced_round_control.py
+      - run: python examples/identity_transition.py

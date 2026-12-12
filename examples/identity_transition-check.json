@@ -1,0 +1,52 @@
+{
+  "base_commit": "d338a664508c97e0f2f0c27a8cdacb0a981026c5",
+  "example_sha256": "63a90e459559c1a2b415f053d7e63f67c286557bef04beebbb1df63d2c0def8f",
+  "checked_at_utc": "2026-12-12T02:02:01.861210+00:00",
+  "command": "python examples/identity_transition.py",
+  "exit_code": 0,
+  "stdout": {
+    "status": "passed",
+    "profile": "SLVS-v2-512",
+    "checks": {
+      "independently_pinned_identity_verified": true,
+      "operational_membership_verified": true,
+      "distinct_signing_keys": true,
+      "legitimate_successors_accepted": 2,
+      "policy_permitted_altered_action_rejected": true,
+      "rejected_action_preserved_state": true,
+      "registry_reopen_preserved_state": true,
+      "one_use_reservation_survived_reopen": true,
+      "replay_idempotent": true,
+      "older_replay_preserved_final_head": true,
+      "temporary_registry_removed": true
+    },
+    "dimensions": {
+      "rounds": 512,
+      "certificates": 1,
+      "consumed_signing_keys": 3,
+      "accepted_events": 2,
+      "signature_bytes_each": 5214376,
+      "public_key_and_root_bytes": 64,
+      "event_reference_bytes": 64,
+      "authority_merkle_depth": 1,
+      "operational_merkle_depth": 1
+    },
+    "local_script": {
+      "verified": true,
+      "script_bytes": 3721631,
+      "executed_steps": 2256630,
+      "peak_logical_stack_bytes": 33636243,
+      "largest_stack_item_bytes": 7631311,
+      "peak_stack_items": 5647,
+      "execution_seconds": 8.743
+    },
+    "elapsed_seconds": 18.764,
+    "remaining_boundaries": [
+      "Synthetic trust pins; external identity evidence, revocation and authority-root rotation are application duties.",
+      "SQLite provides local persistence; database rollback/copy resistance and shared consensus are outside this example.",
+      "Local Script execution does not establish native Bitcoin/BSV output binding or satoshi custody.",
+      "A successful 512-round functional run is not a quantum-security proof."
+    ]
+  },
+  "stderr": ""
+}

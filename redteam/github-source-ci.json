@@ -1,0 +1,149 @@
+{
+  "repository": "prof-faustus/hashsync-slvs",
+  "head_sha": "224b24d3ca909d5108d426089ca9068501331e8f",
+  "source_tree": "82bbfc7305552c3c37475001a82c4132ce0ac663",
+  "event": "push",
+  "run": {
+    "id": 48921312835,
+    "name": "SLVS regression suite",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 1,
+    "jobs_url": "https://api.github.com/repos/prof-faustus/hashsync-slvs/actions/runs/48921312835/jobs",
+    "logs_url": "https://api.github.com/repos/prof-faustus/hashsync-slvs/actions/runs/48921312835/logs",
+    "workflow_id": 450636895
+  },
+  "jobs": [
+    {
+      "id": 150460942414,
+      "name": "test",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48921312835,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python tests_vm.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -O tests_vm.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python tests.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python tests_dev.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python tests_vm_hardened.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python -O tests_vm_hardened.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python tests_profiles.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run python tests_identity.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python tests_application.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run python tests_cli.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run python -m unittest redteam.test_state_attacks -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Run python redteam/test_vm_attacks.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Run python redteam/crypto_hash_expansion.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Run python redteam/crypto_reduced_round_control.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35
+        }
+      ]
+    }
+  ],
+  "verification": "GitHub Actions run and job status read through the connected GitHub API; all listed jobs concluded success."
+}
