@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Native Script execution using original production interpreter; not full-node acceptance",
+  "upstream_repository": "https://github.com/bitcoin-sv/bitcoin-sv",
+  "upstream_commit": "6504a3aff65ba97c0f6c80962b033e35ecbfed4b",
+  "upstream_tree": "d4ffa2398b26919ce97adf74a69eaa556af090ce",
+  "upstream_tracked_src_unchanged": true,
+  "architecture": "x86_64",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cmake": "cmake version 4.5.1",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "boost_version": "1.83.0",
+  "native_binary_sha256": "327578dc6877dd41145d7745f6cbb6cd145d6707b6e92b65015500b95cd486bb",
+  "native_binary_bytes": 1724192,
+  "harness_sources_sha256": {
+    "CMakeLists.txt": "3c811623f696d80e9f65825a5f347c2e41ea7af0c7b1fa95d16ded18c8bcf119",
+    "check.cpp": "f170ae54a12f830f85535183c021699f2505713ab6a0adeb5b5adacb5830965e",
+    "build.sh": "86dbefc4060c12854c69194d38b421087695e57b64d1cd60447651510ec3b5e4"
+  },
+  "runtime_libraries": [
+    "libc.so.6",
+    "libcrypto.so.3",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libz.so.1",
+    "libzstd.so.1"
+  ],
+  "hashsync_native_check_cxx_flags": "-O2 -std=c++20",
+  "hashsync_native_check_cxx_defines": "-DHASHSYNC_BSV_COMMIT=\\\"6504a3aff65ba97c0f6c80962b033e35ecbfed4b\\\" -DHAVE_CONFIG_H",
+  "bsv_interpreter_cxx_flags": "-O2 -std=c++20",
+  "bsv_interpreter_cxx_defines": "-DHAVE_CONFIG_H"
+}

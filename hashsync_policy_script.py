@@ -39,7 +39,7 @@ def _leaf_program(leaf):
               + _op('DROP') + _op('DROP') + pushnum(0) + _op('ELSE'))
     # Present slots need exactly one fixed marker before their raw payload.
     present = (pushnum(1) + _op('SPLIT') + _op('SWAP')
-               + pushdata(b'\x01') + _op('EQUALVERIFY'))
+               + pushnum(1) + _op('EQUALVERIFY'))
     if type(leaf) is policy_core.Key:
         check, _ = compile_ots_verifier(leaf.public_key, leaf.b)
     elif type(leaf) is policy_core.Oracle:
@@ -167,7 +167,7 @@ def _opcode_counts(script):
     return result
 
 
-def compile_policy(policy):
+def _compile_policy(policy, *, additional_inputs=(), context_parser=None):
     """Return ``(script_bytes, statistics)`` with all policy keys pinned.
 
     All Boolean results are derived from absent/valid witnesses. Callers do
@@ -178,11 +178,12 @@ def compile_policy(policy):
     policy_core.validate_policy(policy)
     leaves = policy_core.ordered_leaves(policy)
     slot_names = tuple(('slot', index) for index in range(len(leaves)))
-    p = P(['message', *slot_names])
+    p = P(['message', *slot_names, *additional_inputs])
     p.copy('message')
     p.b += _bounded_top_size(policy_core.MAX_MESSAGE_BYTES)
     p.drop(p.s[-1])
-    lock_fields = _lock_fields(p) if policy_core.needs_spend_message(policy) else None
+    parse_fields = _lock_fields if context_parser is None else context_parser
+    lock_fields = parse_fields(p) if policy_core.needs_spend_message(policy) else None
     leaf_results = {}
     maximum_items = p.maxdepth
     for leaf, slot in zip(leaves, slot_names):
@@ -216,7 +217,7 @@ def compile_policy(policy):
         'policy_id': policy_core.policy_id(policy).hex(),
         'script_bytes': len(script),
         'leaf_count': len(leaves),
-        'initial_stack_items': 1 + len(leaves),
+        'initial_stack_items': 1 + len(leaves) + len(additional_inputs),
         'max_stack_items': max(maximum_items, p.maxdepth),
         'signature_leaf_count': sum(type(x) is policy_core.Key for x in leaves),
         'oracle_leaf_count': sum(type(x) is policy_core.Oracle for x in leaves),
@@ -226,6 +227,15 @@ def compile_policy(policy):
         'native_transaction_output_binding': False,
         'production_node_validated': False,
     }
+
+
+def compile_policy(policy):
+    """Compile the existing application-message policy format unchanged.
+
+    Native transaction binding uses the separate, versioned compiler in
+    ``hashsync_native``. This entry point retains its original semantics.
+    """
+    return _compile_policy(policy)
 
 
 def policy_witness(policy, message, witnesses):

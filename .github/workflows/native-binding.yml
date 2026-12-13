@@ -1,0 +1,46 @@
+name: Native BSV binding validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-interpreter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out HashSync
+        uses: actions/checkout@v4
+      - name: Check out pinned official BSV source
+        uses: actions/checkout@v4
+        with:
+          repository: bitcoin-sv/bitcoin-sv
+          ref: 6504a3aff65ba97c0f6c80962b033e35ecbfed4b
+          path: _upstream-bsv
+          persist-credentials: false
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential cmake libssl-dev libboost-chrono-dev
+      - name: Build production interpreter harness
+        run: bash native_validation/build.sh "$GITHUB_WORKSPACE/_upstream-bsv" "$RUNNER_TEMP/hashsync-native-build"
+      - name: Generate local integration fixtures
+        run: |
+          python3 native_validation/generate_vectors.py > "$RUNNER_TEMP/native-vectors.jsonl"
+          python3 native_validation/generate_vectors.py --policy-flags >> "$RUNNER_TEMP/native-vectors.jsonl"
+      - name: Validate with native BSV interpreter
+        run: |
+          "$RUNNER_TEMP/hashsync-native-build/hashsync_native_check" \
+            < "$RUNNER_TEMP/native-vectors.jsonl" \
+            > "$RUNNER_TEMP/native-results.jsonl"
+      - name: Retain native validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-binding-evidence
+          path: |
+            ${{ runner.temp }}/native-vectors.jsonl
+            ${{ runner.temp }}/native-results.jsonl
+            ${{ runner.temp }}/hashsync-native-build/CMakeCache.txt
+          if-no-files-found: warn

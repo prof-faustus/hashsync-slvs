@@ -1,0 +1,28 @@
+{
+  "scope": "Public synthetic one-input, one native successor output; real interpreter Script validation, no network transaction broadcast or funding claim. Signature nonces random; measured fixed-length layouts stable.",
+  "upstream_commit": "6504a3aff65ba97c0f6c80962b033e35ecbfed4b",
+  "profiles": [
+    {
+      "b": 4,
+      "signature_bytes": 2176,
+      "native_message_bytes": 310,
+      "unlocking_script_bytes": 2493,
+      "funding_locking_script_bytes": 6939,
+      "successor_locking_script_bytes": 6939,
+      "one_input_one_native_successor_transaction_bytes": 9496,
+      "native_script_valid": true,
+      "native_sighash_matches": true
+    },
+    {
+      "b": 9,
+      "signature_bytes": 1024,
+      "native_message_bytes": 310,
+      "unlocking_script_bytes": 1341,
+      "funding_locking_script_bytes": 21264,
+      "successor_locking_script_bytes": 21264,
+      "one_input_one_native_successor_transaction_bytes": 22669,
+      "native_script_valid": true,
+      "native_sighash_matches": true
+    }
+  ]
+}

@@ -1,8 +1,23 @@
 # HashSync / HS1
 
-Hash-only, one-use public signatures with kilobyte-sized witnesses and native-opcode Script verifiers. Python 3.12+ and its standard library are sufficient.
+Hash-based, one-use public signatures with kilobyte-sized witnesses and native-opcode Script verifiers. Python 3.12+ and its standard library run the core. The separately built native-validation harness uses the official BSV C++ interpreter.
 
 [Repository](https://github.com/prof-faustus/hashsync-slvs) · [Developer guide](docs/HS1_GUIDE.md) · [Contracts and hierarchy](docs/CONTRACTS.md) · [Security argument](docs/HS1_SECURITY.md) · [CI](https://github.com/prof-faustus/hashsync-slvs/actions/workflows/ci.yml)
+
+## Native transaction binding
+
+The new `hashsync_native` path requires **HS1 authorisation AND two public-parameter native transaction checks**, simultaneously. Script constructs both checks from the same message authenticated by HS1. There is no secret ECDSA signing authority and no ECDSA-only spending branch.
+
+The real upstream BSV interpreter accepted/rejected **160/160** integration cases as expected, with **160/160** independently constructed transaction digests matching its native calculation. The matrix covers Genesis/Chronicle and consensus/standard Script flags. It includes AND/OR/thresholds, oracle/hash conditions, timing and payout predicates, and changed transaction context. [Native guide](docs/NATIVE_BINDING_GUIDE.md) · [Algebra and assumptions](docs/NATIVE_BINDING_PROOF.md) · [Reproduction](native_validation/README.md).
+
+| Native layout | HS1-4 | HS1-9 |
+|---|---:|---:|
+| HS1 signature, unchanged | 2,176 B | 1,024 B |
+| Complete unlocking script, simple owner policy | 2,493 B | 1,341 B |
+| Funding locking script | 6,939 B | 21,264 B |
+| One input creating one new native HS1 successor, complete transaction | **9,496 B** | **22,669 B** |
+
+The final row includes the new successor verifier and all transaction framing. A spend to a one-byte test output is smaller but does not represent a native HS1 successor. [Measured sizes](validation/native-binding-sizes.json). Native tests use supplied synthetic UTXO context and do not establish live funding, full-node transaction acceptance, miner deployment or unconditional quantum security.
 
 ## Hierarchical wallets and composable contracts
 
@@ -16,7 +31,7 @@ python examples/contracts_workflow.py
 
 This workflow runs both profiles through independent joint outputs, OR, nested AND/OR, two-of-three approval, fulfilment/refund alternatives, oracle-conditioned payouts and an offline identity issuer using hierarchical keys. It parses the actual supplied transaction bytes, reconstructs the signed authorisation, and checks the recipient, values, scripts, inputs, network context, locktime and sequence. It uses synthetic funding and an explicit trusted chain context. [Workflow and exact measurements](examples/contracts_workflow-check.json).
 
-**Application validation is not native Script transaction introspection.** The application rejects changed observed outputs. The compiled Script alone still verifies a supplied envelope and cannot establish that the actual spending transaction matches it. Native output binding and production-node execution remain open. Redundant valid OR/threshold witnesses can also be trimmed without changing signed effects, changing the raw transaction ID; the local first-seen guard does not establish transaction-ID non-malleability or a completed channel protocol. [Independent attack regressions](redteam/test_contract_attacks.py).
+**The existing application path retains its original semantics.** Its Script verifies a supplied envelope; use the new native compiler and fund its resulting script to obtain native transaction binding. Redundant valid OR/threshold witnesses can still be trimmed without changing signed effects, changing the raw transaction ID; the local first-seen guard does not establish transaction-ID non-malleability or a completed channel protocol. [Existing regression coverage](redteam/test_contract_attacks.py).
 
 Identity certificates remain off-chain, and the wallet emits no common master-key identifier. The explicit policy program does disclose its keys and conditions, including unused OR branches. Hierarchical derivation is private; extended-public-key derivation, adaptor extraction, signature aggregation and scriptless-contract concealment are not claimed. See the [contract guide](docs/CONTRACTS.md) and [development evidence](redteam/contracts-checks.json).
 
@@ -68,7 +83,7 @@ An offline identity issuer signs a private certificate for an independently gene
 
 Implemented: hash-chain signing and verification; fixed-key and Merkle-root Script verification; checksum verification inside Script; public-copy and altered-message tests; durable local one-use reservations; canonical signed successor roots; two-event state progression and replay checks; off-chain identity certificates; private hierarchical derivation; AND/OR/threshold policy compilation; hash/oracle/timeout/payout conditions; observed-transaction application validation; atomic local input consumption and successor registration; exact wire-size measurements.
 
-Outstanding: an independently reviewed concrete quantum-security bound, production BSV interpreter validation, native transaction-output binding and deployed signer protection against database rollback or cloning. The current Script verifies supplied application messages. It does not inspect the spending transaction's actual outputs. Passing the tests does not establish unconditional quantum security.
+The versioned native path additionally implements transaction-output binding, with simultaneous public-parameter checks and execution in the pinned production BSV interpreter. Outstanding: an independently reviewed concrete quantum-security bound, deployed signer protection against database rollback or cloning and complete live-node integration. Passing the tests does not establish unconditional quantum security.
 
 The construction uses one-use hash chains and a checksum. No worldwide novelty claim is made. The implementation was developed locally without external cryptographic research or copied source. No licence has been selected or granted.
 
@@ -83,6 +98,7 @@ python examples/kilobyte_workflow.py
 python -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
 python -O -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
 python examples/contracts_workflow.py
+python -m unittest tests_native_binding -v
 ```
 
 The [HS1 local test receipt](redteam/hs1-checks.json) binds the checks to exact source hashes. The original SLVS regression commands are also retained in [CI](.github/workflows/ci.yml). Their success does not substitute for the HS1 checks.
@@ -98,6 +114,8 @@ The [HS1 local test receipt](redteam/hs1-checks.json) binds the checks to exact 
 | [hashsync_policy.py](hashsync_policy.py) | Canonical AND/OR/threshold policies and hash/oracle/refund/payout conditions |
 | [hashsync_policy_script.py](hashsync_policy_script.py) | Ordinary-opcode policy compiler and local execution |
 | [hashsync_application.py](hashsync_application.py) | Strict transaction parser, observed-effects authorisation and local output registry |
+| [hashsync_native.py](hashsync_native.py) | Simultaneous HS1 policy and native transaction binding, preflight and witness construction |
+| [native_validation](native_validation/README.md) | Pinned actual BSV interpreter, deterministic fixtures and validation workflow |
 | [hashsync_identity_wallet.py](hashsync_identity_wallet.py) | Hierarchical offline issuer bridge preserving the private Certificate format |
 | [tests_ots.py](tests_ots.py) | Independent known vectors, checksum, encoding, mutation and key-disclosure checks |
 | [tests_ots_script.py](tests_ots_script.py) | Python/Script agreement, adversarial inputs, opcode and byte-budget checks |

@@ -2,7 +2,7 @@
 
 ## Ordered security implementation
 
-The requested sequence is recorded in [IMPLEMENTATION_SEQUENCE.md](docs/IMPLEMENTATION_SEQUENCE.md). Recommendation 1 has a completed pinned-source context audit and remains blocked under the combined native-binding, hash-only, no-ECDSA and existing-consensus constraints. See [NATIVE_BINDING_ASSESSMENT.md](docs/NATIVE_BINDING_ASSESSMENT.md). Recommendations 2–7 have not been started in this sequence.
+The requested sequence is recorded in [IMPLEMENTATION_SEQUENCE.md](docs/IMPLEMENTATION_SEQUENCE.md). Following explicit authorisation of simultaneous public-parameter ECDSA checks, recommendation 1 is implemented and validated in the pinned official interpreter: 160/160 expected outcomes and native digest matches. See [the native guide](docs/NATIVE_BINDING_GUIDE.md), [proof note](docs/NATIVE_BINDING_PROOF.md) and [historical constraint audit](docs/NATIVE_BINDING_ASSESSMENT.md). Work proceeds to recommendation 2 only after this gate.
 
 ## Hierarchy and contract integration
 
@@ -17,7 +17,7 @@ Implemented after the kilobyte core:
 
 Independent review found and fixed seed-input aliases from HMAC key normalisation by framing and hashing the master seed before root derivation. It also demonstrated raw transaction-ID malleability through redundant-witness removal, without changing authorised outputs. That boundary is retained as an explicit regression; a completed off-chain channel or safe pre-signed descendant protocol is not claimed.
 
-Next implementation requirements remain native transaction-output binding and production-node validation. Advanced adaptor-secret extraction, point-style route blinding, signature aggregation and scriptless concealment need separate constructions. The new explicit policies and observed-transaction adapter do not establish those properties. The completed application features and limits are described in [the contract guide](docs/CONTRACTS.md).
+The new native path completes transaction-output binding and pinned production-interpreter validation. A running-node deployment remains separate. Advanced adaptor-secret extraction, point-style route blinding, signature aggregation and scriptless concealment need separate constructions. The explicit policies and observed-transaction adapter do not establish those properties. The completed application features and limits are described in [the contract guide](docs/CONTRACTS.md).
 
 ## Kilobyte implementation
 
@@ -25,7 +25,7 @@ The megabyte SLVS construction did not meet the required size budget. Current de
 
 Implemented and locally tested: 2,176-byte signatures with a 7,782-byte complete example transaction; an alternative 1,024-byte signature with a 20,955-byte example transaction; persistent one-use state, Merkle successors, private identity certificates and exact byte-budget gates. See [the current guide](docs/HS1_GUIDE.md) and [security argument](docs/HS1_SECURITY.md).
 
-The complete example includes the successor verifier and transaction framing. Native transaction-output binding, production interpreter validation, quantum-security reduction and anti-rollback signer deployment remain open. The older SLVS work below is preserved as research history.
+The complete example includes the successor verifier and transaction framing. The new native path adds binding and production-interpreter validation; its updated successor transaction sizes are recorded above in the README. Quantum-security reduction and anti-rollback signer deployment remain open. The older SLVS work below is preserved as research history.
 
 ## Completed and tested locally
 
@@ -45,8 +45,8 @@ Hosted regression results are recorded against each commit in [GitHub Actions](h
 
 1. Complete independent scrutiny of the full-profile quantum-security reduction and concrete hash construction. The suffix-counter fix is not a replacement for that proof.
 2. Establish a separate computational-binding quantum reduction for compact C3.
-3. Validate actual BSV consensus execution and measure production resource requirements.
-4. Implement and demonstrate native transaction-output binding before claiming native coin custody.
+3. Extend the completed native Script validation to full-node deployment and operational resource measurements.
+4. Integrate native funding and observation into the deployed application; native binding itself is implemented in the versioned compiler.
 5. Add secure key storage and anti-rollback controls for deployed signers.
 6. Continue measured size optimisation only while preserving the selected security requirements.
 

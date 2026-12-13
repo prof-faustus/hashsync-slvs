@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "6504a3aff65ba97c0f6c80962b033e35ecbfed4b",
+  "scope": "Production native Script interpreter conformance on public synthetic fixtures; not full-node acceptance or a cryptographic proof",
+  "generator": "native_validation/generate_vectors.py",
+  "generator_sha256": "60be5eb8da0fa033cc06a2df0e76616997bde9a0b281f531fc0beaa878b1c571",
+  "commands": [
+    "python3 native_validation/generate_vectors.py --output vectors.jsonl",
+    "python3 native_validation/generate_vectors.py --policy-flags --output policy-vectors.jsonl",
+    "hashsync_native_check < vectors.jsonl > results.jsonl",
+    "hashsync_native_check < policy-vectors.jsonl > policy-results.jsonl"
+  ],
+  "case_count": 40,
+  "era_count": 2,
+  "flag_modes": 2,
+  "total_rows": 160,
+  "all_validity_expectations_met": true,
+  "all_digest_expectations_met": true,
+  "runs": [
+    {
+      "mode": "consensus",
+      "vector_file_sha256": "1b323d784df5bbb77a35d74ebe0e8d28c2eb49bef97e35d099e333996a7157ac",
+      "result_file_sha256": "2cdfa6e9a1a66e118f029848e5c6a71104ccdb78e2be115601826605374c8e0b",
+      "rows": 80,
+      "valid": 34,
+      "correct_rejections": 46,
+      "validity_matches": 80,
+      "digest_matches": 80,
+      "flags_by_era": {
+        "genesis": 868395,
+        "chronicle": 4014123
+      },
+      "limits_by_era": {
+        "genesis": {
+          "max_ops": 4294967295,
+          "max_number_bytes": 750000,
+          "max_script_bytes": 4294967295,
+          "max_stack_memory_bytes": 9223372036854775807
+        },
+        "chronicle": {
+          "max_ops": 4294967295,
+          "max_number_bytes": 32000000,
+          "max_script_bytes": 4294967295,
+          "max_stack_memory_bytes": 9223372036854775807
+        }
+      }
+    },
+    {
+      "mode": "policy",
+      "vector_file_sha256": "061716d003ee30c27f64c17d879d5067f67bf43be88005306bb7e90bb875811c",
+      "result_file_sha256": "62df28bf8c88b175d685ed25c78cb429b1afb34597207f18e764a46bdb94d55a",
+      "rows": 80,
+      "valid": 34,
+      "correct_rejections": 46,
+      "validity_matches": 80,
+      "digest_matches": 80,
+      "flags_by_era": {
+        "genesis": 870399,
+        "chronicle": 4016127
+      },
+      "limits_by_era": {
+        "genesis": {
+          "max_ops": 4294967295,
+          "max_number_bytes": 10000,
+          "max_script_bytes": 500000,
+          "max_stack_memory_bytes": 100000000
+        },
+        "chronicle": {
+          "max_ops": 4294967295,
+          "max_number_bytes": 10000,
+          "max_script_bytes": 500000,
+          "max_stack_memory_bytes": 100000000
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "profile-4",
+      "expected_valid": true
+    },
+    {
+      "id": "profile-9",
+      "expected_valid": true
+    },
+    {
+      "id": "and-both",
+      "expected_valid": true
+    },
+    {
+      "id": "and-partial",
+      "expected_valid": false
+    },
+    {
+      "id": "or-arm-0",
+      "expected_valid": true
+    },
+    {
+      "id": "or-arm-1",
+      "expected_valid": true
+    },
+    {
+      "id": "threshold-two-of-three",
+      "expected_valid": true
+    },
+    {
+      "id": "threshold-insufficient",
+      "expected_valid": false
+    },
+    {
+      "id": "after-height",
+      "expected_valid": true
+    },
+    {
+      "id": "after-time",
+      "expected_valid": true
+    },
+    {
+      "id": "after-too-early",
+      "expected_valid": false
+    },
+    {
+      "id": "after-final-sequence",
+      "expected_valid": false
+    },
+    {
+      "id": "outputs-count-1",
+      "expected_valid": true
+    },
+    {
+      "id": "outputs-count-2",
+      "expected_valid": true
+    },
+    {
+      "id": "outputs-count-128",
+      "expected_valid": true
+    },
+    {
+      "id": "outputs-count-252",
+      "expected_valid": true
+    },
+    {
+      "id": "outputs-count-253",
+      "expected_valid": true
+    },
+    {
+      "id": "outputs-wrong-payout",
+      "expected_valid": false
+    },
+    {
+      "id": "owner-and-hashlock",
+      "expected_valid": true
+    },
+    {
+      "id": "owner-and-oracle",
+      "expected_valid": true
+    },
+    {
+      "id": "multi-input-0",
+      "expected_valid": true
+    },
+    {
+      "id": "multi-input-1",
+      "expected_valid": true
+    },
+    {
+      "id": "changed-other-input-outpoint",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-other-input-sequence",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-input-order",
+      "expected_valid": false
+    },
+    {
+      "id": "signed-wrong-network",
+      "expected_valid": false
+    },
+    {
+      "id": "signed-wrong-policy-id",
+      "expected_valid": false
+    },
+    {
+      "id": "signed-wrong-script-code",
+      "expected_valid": false
+    },
+    {
+      "id": "signed-wrong-hash-type",
+      "expected_valid": false
+    },
+    {
+      "id": "missing-owner-signature",
+      "expected_valid": false
+    },
+    {
+      "id": "invalid-owner-signature",
+      "expected_valid": false
+    },
+    {
+      "id": "invalid-message-domain",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-version",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-locktime",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-sequence",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-output-value",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-output-script",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-output-count",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-current-input-value",
+      "expected_valid": false
+    },
+    {
+      "id": "changed-current-input-outpoint",
+      "expected_valid": false
+    }
+  ],
+  "single_owner_fixture_sizes": [
+    {
+      "id": "profile-4-genesis-consensus",
+      "transaction_bytes": 2556,
+      "locking_script_bytes": 6939,
+      "unlocking_script_bytes": 2493
+    },
+    {
+      "id": "profile-9-genesis-consensus",
+      "transaction_bytes": 1404,
+      "locking_script_bytes": 21264,
+      "unlocking_script_bytes": 1341
+    }
+  ],
+  "size_qualification": "The single-owner fixture spends one HS1 output into one 1-byte OP_TRUE output. The reported full spending transaction includes that output. It excludes the previous funding transaction. A transaction that creates a new HS1 output must include that new locking script as well.",
+  "timing_qualification": "Per-case microseconds are environment-dependent observations, not throughput or performance guarantees; the hash of each raw result file identifies this recorded run.",
+  "implementation_sha256": {
+    "hashsync_native.py": "a50f942304a61be652622f61b9936e98534180d1f121398e75efe425d4c3e6db",
+    "hashsync_policy_script.py": "1d3a48c1a000cbabb34cd1d23dc6c8d1712ad290e088b105d4f4113a49e991b7",
+    "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_policy.py": "c8c01739617edff10a5dc7fed5ebff9a294839276ad11eac6cb4eeddece7dc49",
+    "hashsync_application.py": "5224e3df4ba654a64dca6c48118b35d4f1abc36dc1ff2d363750777b1980bc4d",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf",
+    "tests_native_binding.py": "5b52f957051de9cbbd58edbcaaf12679fe282354d92d6e539bf6b0a2a3610fcd"
+  }
+}

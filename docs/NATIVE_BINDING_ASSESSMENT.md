@@ -2,7 +2,14 @@
 
 ## Status
 
-**Blocked under the current combined constraints. Not implemented or marked complete.**
+**Historical assessment of the original no-ECDSA-operation constraint.**
+
+The user subsequently authorised ECDSA operations as a simultaneous additional
+check, with HS1 remaining mandatory. Work under that revised instruction is
+described in [the native binding guide](NATIVE_BINDING_GUIDE.md) and
+[its proof note](NATIVE_BINDING_PROOF.md). The analysis below records why the
+original combined restrictions blocked native binding; it is not a claim that
+the subsequently authorised construction is blocked for the same reason.
 
 The requested sequence is to complete native transaction binding and target-interpreter validation before starting recommendations 2–7. Only recommendation 1 has been investigated in this change.
 
