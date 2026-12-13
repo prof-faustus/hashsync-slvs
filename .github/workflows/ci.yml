@@ -34,3 +34,6 @@ jobs:
       - run: python -m unittest tests_ots_state -v
       - run: python -O -m unittest tests_ots_script tests_ots_state -v
       - run: python examples/kilobyte_workflow.py
+      - run: python -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
+      - run: python -O -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
+      - run: python examples/contracts_workflow.py

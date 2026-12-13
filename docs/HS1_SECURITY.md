@@ -105,11 +105,19 @@ or cycles are not mathematically impossible. Recovering the original seeds
 and forging a changed message are also distinct security questions; a
 forgery need not recover the complete secret key.
 
-The current core samples independent chain seeds and has no master-key
-derivation. A future master-seed design would need a separately specified,
+The original random keygen API samples independent chain seeds and has no
+master-key derivation. Deterministic generation needs a separately specified,
 domain-separated derivation with suitable pseudorandomness assumptions.
 Consecutive states of one shared chain must not be substituted for independent
 chain seeds.
+
+The optional application wallet now supplies such a separate derivation in
+`hashsync_wallet.py`. It first hashes a domain, the master-seed length and the
+master seed into a fixed-width HMAC key. Network/contract/allocation/purpose
+scope, profile, private path and individual-chain index are separated by
+framing and domains. Its security additionally depends on suitable HMAC
+pseudorandomness; the original random `keygen` API and HS1 wire format are
+unchanged. This integration does not complete the concrete quantum reduction.
 
 ## 4. The three forgery cases
 
@@ -275,3 +283,36 @@ tests of the consumption reservation. Deployment would additionally require
 independent cryptographic analysis, validation against the actual target
 interpreter and consensus rules, and an implemented and tested native output
 binding mechanism.
+
+## 9. Application hierarchy and policy boundaries
+
+The new policy compiler supports AND, OR, nested conditions and distinct-key
+thresholds. Every satisfying branch needs a spending-message signature; hash
+preimages, oracle attestations, locktime and payout commitments cannot replace
+that authorisation. Independent outputs use independent keys. Copying a valid
+signature or fulfilment witness from one cannot satisfy another's distinct key
+check under the signature assumptions. Thresholds count keys, not proven
+independent human identities.
+
+`hashsync_application.py` parses observed transaction bytes and reconstructs the
+authorisation envelope from their actual fields. This closes output-substitution
+at that application interface. The independently tested standalone Script still
+accepts the old supplied envelope when its containing transaction is changed;
+native consensus binding has not been supplied by the adapter. Trusted funding
+imports and trusted candidate height/median time remain explicit inputs. Local
+SQLite history does not establish the chain's accepted state.
+
+One-use discipline applies when signatures are released off-chain, not merely
+when transactions settle. The wallet can return a saved signature unchanged,
+but cannot safely create another signature from a consumed path. Database
+restore, cloning, or direct use of the low-level derivation/signing APIs can
+bypass local state. The wallet keeps messages and exact signatures for recovery;
+when those messages are identity certificates, its database is private data.
+
+Explicit policy scripts contain their encoded keys and alternatives. They do not
+provide unused-branch concealment, aggregated signatures or adaptor extraction.
+Removing redundant valid OR/threshold witnesses can change the raw transaction
+ID while preserving the signed effects. Local first-seen rejection of a later
+variant is not network non-malleability and does not establish safe pre-signed
+descendants. The contract attack suite retains a working demonstration of this
+boundary alongside rejection tests for actual payout or authority changes.

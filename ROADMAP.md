@@ -1,5 +1,20 @@
 # Development status
 
+## Hierarchy and contract integration
+
+Implemented after the kilobyte core:
+
+1. Private, scoped deterministic key derivation with independent per-chain HMAC inputs; atomic path allocation, consume-before-sign and persist-before-return state; exact signature recovery.
+2. Canonical AND/OR/nested/threshold policies with a required owner signature on every successful path; separate-output key isolation.
+3. Ordinary-opcode compilation for owner signatures, hash fulfilment, event/outcome oracle attestations, payout-vector commitments and transaction-locktime refund conditions.
+4. Actual supplied transaction parsing and envelope reconstruction; signed input/output/network/value checks; atomic application input consumption, successor registration and idempotent replay.
+5. Hierarchical offline identity issuance using the existing private Certificate format; one oracle attestation copied across independent contracts.
+6. Integrated example, normal and optimised-Python regressions, independent adversarial tests and exact size receipts.
+
+Independent review found and fixed seed-input aliases from HMAC key normalisation by framing and hashing the master seed before root derivation. It also demonstrated raw transaction-ID malleability through redundant-witness removal, without changing authorised outputs. That boundary is retained as an explicit regression; a completed off-chain channel or safe pre-signed descendant protocol is not claimed.
+
+Next implementation requirements remain native transaction-output binding and production-node validation. Advanced adaptor-secret extraction, point-style route blinding, signature aggregation and scriptless concealment need separate constructions. The new explicit policies and observed-transaction adapter do not establish those properties. The completed application features and limits are described in [the contract guide](docs/CONTRACTS.md).
+
 ## Kilobyte implementation
 
 The megabyte SLVS construction did not meet the required size budget. Current development uses HS1 one-use hash chains with a checksum and native-opcode verification.

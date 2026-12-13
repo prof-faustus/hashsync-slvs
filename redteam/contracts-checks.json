@@ -1,0 +1,61 @@
+{
+  "source_base": "c30ed3e11685f7c77d931222f37e60a623b6a266",
+  "checks": [
+    {
+      "command": "python -m unittest tests_ots tests_ots_script tests_ots_state tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v",
+      "exit_code": 0,
+      "test_methods": 133,
+      "elapsed_seconds": 15.313,
+      "log_sha256": "e0122bde8fe47948ff5443ebda8893e8e515b7561010010adbb691f121f9e20a"
+    },
+    {
+      "command": "python -O -m unittest tests_ots tests_ots_script tests_ots_state tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v",
+      "exit_code": 0,
+      "test_methods": 133,
+      "elapsed_seconds": 19.486,
+      "log_sha256": "a2e8804ccebf59d3795846d66fe7f10eb3a4555f232c45153f72de456bc9d7fd"
+    }
+  ],
+  "integration_profiles": [
+    {
+      "profile": "HS1-4",
+      "scenarios": 8,
+      "status": "passed"
+    },
+    {
+      "profile": "HS1-9",
+      "scenarios": 8,
+      "status": "passed"
+    }
+  ],
+  "new_test_methods": 93,
+  "existing_hs1_test_methods": 40,
+  "source_sha256": {
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
+    "hashsync_ots_state.py": "4a9a39da4b0a587e4416108d53af2322b61cff8e656f4ccead248817f0cd936e",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf",
+    "hashsync_wallet.py": "ce67b041baa8902ee8a9f233a2e38a6bfe7b26e72b571be4fb6969df94bd29fe",
+    "hashsync_policy.py": "c8c01739617edff10a5dc7fed5ebff9a294839276ad11eac6cb4eeddece7dc49",
+    "hashsync_policy_script.py": "efbe2df3f9163729630d36b21889356adcb36702e1db0bfba9e6f3528a5fd600",
+    "hashsync_application.py": "5224e3df4ba654a64dca6c48118b35d4f1abc36dc1ff2d363750777b1980bc4d",
+    "hashsync_identity_wallet.py": "72d7d11d7f4d2487b594ee3e4c7843ab770acabd1c7e67c47cff0ac35216c2d4",
+    "tests_wallet.py": "30840fe7e8daf04bfc8ed96970ddce73729407cf307ffc11620a058686837da9",
+    "tests_policy.py": "52c0f97fa836db1202c288fec243f75a30ab3ff98c1479b7cd6b1dec726f7145",
+    "tests_policy_script.py": "9f952f501eaf55c905fa5dbb23035d580ed14656699d1a8a9446cdcfa6e37fa3",
+    "tests_contract_application.py": "477f69d3d8d9c3ec346a1649807021a8c44c09adc81d7830b2df08f0c4948c83",
+    "tests_identity_wallet.py": "4a93e226c2aae00a7dd61bbd197fb33ad740293f5ded9abcabd860ff31cae88e",
+    "redteam/test_contract_attacks.py": "1de2975a61e96480bd04d1da6ce8cad73a31601fb44ec9c0623441a9db51cf6e",
+    "examples/contracts_workflow.py": "32da184537899e51e6bf371e51070792548cca43a597405c3091fa3c1ea1af76"
+  },
+  "fixed_findings": [
+    "Variable-length master-seed HMAC aliases eliminated by domain-and-length framed seed normalisation."
+  ],
+  "remaining_boundaries": [
+    "Native Script transaction-output binding and production-node validation are not established.",
+    "Redundant witness trimming changes raw transaction IDs without changing signed effects.",
+    "Local database consumption does not prevent rollback/cloning or establish network consensus.",
+    "No adaptor-secret extraction, signature aggregation or scriptless-branch concealment is claimed.",
+    "Hash/HMAC security is conditional; no concrete quantum-security reduction is established."
+  ]
+}

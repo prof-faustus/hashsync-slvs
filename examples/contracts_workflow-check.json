@@ -1,0 +1,279 @@
+{
+  "source_base": "c30ed3e11685f7c77d931222f37e60a623b6a266",
+  "command": "python examples/contracts_workflow.py",
+  "exit_code": 0,
+  "profiles": [
+    {
+      "profile": "HS1-4",
+      "status": "passed",
+      "signature_bytes": 2176,
+      "scenarios": [
+        {
+          "name": "A AND B / independent output 1",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 10073,
+          "unlocking_script_bytes": 4596,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9698,
+          "application_accepted": true
+        },
+        {
+          "name": "A AND B / independent output 2",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 10073,
+          "unlocking_script_bytes": 4596,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9698,
+          "application_accepted": true
+        },
+        {
+          "name": "A OR B",
+          "signature_count": 1,
+          "signature_bytes": [
+            2176
+          ],
+          "spent_policy_script_bytes": 10079,
+          "unlocking_script_bytes": 2417,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 7519,
+          "application_accepted": true
+        },
+        {
+          "name": "A AND (B OR C)",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 15113,
+          "unlocking_script_bytes": 4597,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9699,
+          "application_accepted": true
+        },
+        {
+          "name": "two of three",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 15111,
+          "unlocking_script_bytes": 4597,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9699,
+          "application_accepted": true
+        },
+        {
+          "name": "hash fulfilment with delayed refund",
+          "signature_count": 1,
+          "signature_bytes": [
+            2176
+          ],
+          "spent_policy_script_bytes": 10431,
+          "unlocking_script_bytes": 2451,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 7553,
+          "application_accepted": true
+        },
+        {
+          "name": "oracle attestation copy / contract 1",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 10267,
+          "unlocking_script_bytes": 4596,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9698,
+          "application_accepted": true
+        },
+        {
+          "name": "oracle attestation copy / contract 2",
+          "signature_count": 2,
+          "signature_bytes": [
+            2176,
+            2176
+          ],
+          "spent_policy_script_bytes": 10267,
+          "unlocking_script_bytes": 4596,
+          "successor_script_bytes": 5038,
+          "total_transaction_bytes": 9698,
+          "application_accepted": true
+        }
+      ],
+      "checks": [
+        "released_joint_witness_cannot_spend_independent_output",
+        "one_use_refusal_and_exact_signature_recovery",
+        "boolean_and_threshold_policies",
+        "refund_waits_for_transaction_finality",
+        "competing_same_outpoint_alternative_rejected_atomically",
+        "one_oracle_attestation_copied_to_independent_contracts",
+        "observed_payout_substitution_rejected",
+        "private_identity_certificate_for_hierarchical_operational_keys"
+      ],
+      "boundaries": [
+        "Synthetic funding and explicit trusted chain context; no native coins were spent.",
+        "Actual-byte binding is enforced by the application adapter, not by native Script introspection.",
+        "No production-node validation, channel protocol, adaptor extraction or signature aggregation.",
+        "Explicit policy programs reveal their branches; private identity certificates remain off-chain.",
+        "Local state is not rollback-resistant or network consensus; raw transaction IDs remain witness-malleable.",
+        "Conditional hash/HMAC security; no unconditional or quantified quantum-security claim."
+      ]
+    },
+    {
+      "profile": "HS1-9",
+      "status": "passed",
+      "signature_bytes": 1024,
+      "scenarios": [
+        {
+          "name": "A AND B / independent output 1",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 38723,
+          "unlocking_script_bytes": 2292,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21719,
+          "application_accepted": true
+        },
+        {
+          "name": "A AND B / independent output 2",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 38723,
+          "unlocking_script_bytes": 2292,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21719,
+          "application_accepted": true
+        },
+        {
+          "name": "A OR B",
+          "signature_count": 1,
+          "signature_bytes": [
+            1024
+          ],
+          "spent_policy_script_bytes": 38729,
+          "unlocking_script_bytes": 1265,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 20692,
+          "application_accepted": true
+        },
+        {
+          "name": "A AND (B OR C)",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 58088,
+          "unlocking_script_bytes": 2293,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21720,
+          "application_accepted": true
+        },
+        {
+          "name": "two of three",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 58086,
+          "unlocking_script_bytes": 2293,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21720,
+          "application_accepted": true
+        },
+        {
+          "name": "hash fulfilment with delayed refund",
+          "signature_count": 1,
+          "signature_bytes": [
+            1024
+          ],
+          "spent_policy_script_bytes": 39081,
+          "unlocking_script_bytes": 1299,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 20726,
+          "application_accepted": true
+        },
+        {
+          "name": "oracle attestation copy / contract 1",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 38917,
+          "unlocking_script_bytes": 2292,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21719,
+          "application_accepted": true
+        },
+        {
+          "name": "oracle attestation copy / contract 2",
+          "signature_count": 2,
+          "signature_bytes": [
+            1024,
+            1024
+          ],
+          "spent_policy_script_bytes": 38917,
+          "unlocking_script_bytes": 2292,
+          "successor_script_bytes": 19363,
+          "total_transaction_bytes": 21719,
+          "application_accepted": true
+        }
+      ],
+      "checks": [
+        "released_joint_witness_cannot_spend_independent_output",
+        "one_use_refusal_and_exact_signature_recovery",
+        "boolean_and_threshold_policies",
+        "refund_waits_for_transaction_finality",
+        "competing_same_outpoint_alternative_rejected_atomically",
+        "one_oracle_attestation_copied_to_independent_contracts",
+        "observed_payout_substitution_rejected",
+        "private_identity_certificate_for_hierarchical_operational_keys"
+      ],
+      "boundaries": [
+        "Synthetic funding and explicit trusted chain context; no native coins were spent.",
+        "Actual-byte binding is enforced by the application adapter, not by native Script introspection.",
+        "No production-node validation, channel protocol, adaptor extraction or signature aggregation.",
+        "Explicit policy programs reveal their branches; private identity certificates remain off-chain.",
+        "Local state is not rollback-resistant or network consensus; raw transaction IDs remain witness-malleable.",
+        "Conditional hash/HMAC security; no unconditional or quantified quantum-security claim."
+      ]
+    }
+  ],
+  "source_sha256": {
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
+    "hashsync_ots_state.py": "4a9a39da4b0a587e4416108d53af2322b61cff8e656f4ccead248817f0cd936e",
+    "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf",
+    "hashsync_wallet.py": "ce67b041baa8902ee8a9f233a2e38a6bfe7b26e72b571be4fb6969df94bd29fe",
+    "hashsync_policy.py": "c8c01739617edff10a5dc7fed5ebff9a294839276ad11eac6cb4eeddece7dc49",
+    "hashsync_policy_script.py": "efbe2df3f9163729630d36b21889356adcb36702e1db0bfba9e6f3528a5fd600",
+    "hashsync_application.py": "5224e3df4ba654a64dca6c48118b35d4f1abc36dc1ff2d363750777b1980bc4d",
+    "hashsync_identity_wallet.py": "72d7d11d7f4d2487b594ee3e4c7843ab770acabd1c7e67c47cff0ac35216c2d4",
+    "tests_wallet.py": "30840fe7e8daf04bfc8ed96970ddce73729407cf307ffc11620a058686837da9",
+    "tests_policy.py": "52c0f97fa836db1202c288fec243f75a30ab3ff98c1479b7cd6b1dec726f7145",
+    "tests_policy_script.py": "9f952f501eaf55c905fa5dbb23035d580ed14656699d1a8a9446cdcfa6e37fa3",
+    "tests_contract_application.py": "477f69d3d8d9c3ec346a1649807021a8c44c09adc81d7830b2df08f0c4948c83",
+    "tests_identity_wallet.py": "4a93e226c2aae00a7dd61bbd197fb33ad740293f5ded9abcabd860ff31cae88e",
+    "redteam/test_contract_attacks.py": "1de2975a61e96480bd04d1da6ce8cad73a31601fb44ec9c0623441a9db51cf6e",
+    "examples/contracts_workflow.py": "32da184537899e51e6bf371e51070792548cca43a597405c3091fa3c1ea1af76"
+  }
+}
