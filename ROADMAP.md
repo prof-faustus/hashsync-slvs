@@ -4,6 +4,8 @@
 
 The requested sequence is recorded in [IMPLEMENTATION_SEQUENCE.md](docs/IMPLEMENTATION_SEQUENCE.md). Following explicit authorisation of simultaneous public-parameter ECDSA checks, recommendation 1 is implemented and validated in the pinned official interpreter: 160/160 expected outcomes and native digest matches. See [the native guide](docs/NATIVE_BINDING_GUIDE.md), [proof note](docs/NATIVE_BINDING_PROOF.md) and [historical constraint audit](docs/NATIVE_BINDING_ASSESSMENT.md). Work proceeds to recommendation 2 only after this gate.
 
+Recommendation 2 now includes tested owner/oracle role guards and atomic validation/backfill of historical application records. Rollback/cloning-resistant signing still requires an identified authoritative signer that owns the keys, consumption history and signing execution outside the wallet's restore domain. The concrete integration contract and remaining target information are in [ONE_USE_AUTHORITY.md](docs/ONE_USE_AUTHORITY.md). Items 3–7 remain queued.
+
 ## Hierarchy and contract integration
 
 Implemented after the kilobyte core:

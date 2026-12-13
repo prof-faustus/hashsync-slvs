@@ -38,3 +38,5 @@ jobs:
       - run: python -O -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
       - run: python examples/contracts_workflow.py
       - run: python -m unittest tests_native_binding -v
+      - run: python -m unittest tests_key_roles -v
+      - run: python -O -m unittest tests_key_roles -v

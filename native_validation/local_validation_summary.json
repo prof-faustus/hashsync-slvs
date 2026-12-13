@@ -20,7 +20,7 @@
     {
       "mode": "consensus",
       "vector_file_sha256": "1b323d784df5bbb77a35d74ebe0e8d28c2eb49bef97e35d099e333996a7157ac",
-      "result_file_sha256": "2cdfa6e9a1a66e118f029848e5c6a71104ccdb78e2be115601826605374c8e0b",
+      "result_file_sha256": "06f5b4e52eb6a2f9837cd38a5f9095cd39bd529dae306be27082a46707d8e132",
       "rows": 80,
       "valid": 34,
       "correct_rejections": 46,
@@ -48,7 +48,7 @@
     {
       "mode": "policy",
       "vector_file_sha256": "061716d003ee30c27f64c17d879d5067f67bf43be88005306bb7e90bb875811c",
-      "result_file_sha256": "62df28bf8c88b175d685ed25c78cb429b1afb34597207f18e764a46bdb94d55a",
+      "result_file_sha256": "481d24c3ac844ec1e055df5dc9bfe742e8e7fc0572a3c436a78a3d2c306bb522",
       "rows": 80,
       "valid": 34,
       "correct_rejections": 46,
@@ -258,7 +258,7 @@
     "hashsync_ots_script.py": "1894672a87b2f2184e6138cb579072f9a607cadcb07f4b5783a908eb1dddcf43",
     "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
     "hashsync_policy.py": "c8c01739617edff10a5dc7fed5ebff9a294839276ad11eac6cb4eeddece7dc49",
-    "hashsync_application.py": "5224e3df4ba654a64dca6c48118b35d4f1abc36dc1ff2d363750777b1980bc4d",
+    "hashsync_application.py": "20bfc6775a2785670c2a0667728c708153fb2c49ee7a97f4c9b59f62108e98f5",
     "bsv_script.py": "da3c6a1b5db795514751dacc00582a9dd9df72116df4e17e53a09a0d5ea7adaf",
     "tests_native_binding.py": "5b52f957051de9cbbd58edbcaaf12679fe282354d92d6e539bf6b0a2a3610fcd"
   }

@@ -345,27 +345,54 @@ def validate_transaction(transaction, coins, network, context):
 
 
 class ApplicationStore:
-    """Local, crash-atomic UTXO acceptance; external chain observation remains trusted."""
+    """Local, crash-atomic acceptance and cross-output one-use key roles.
+
+    An owner key belongs to one registered output for its entire recorded
+    history. An oracle key can appear in several outputs only for exactly the
+    same profile/event/outcome attestation. Importing an output establishes a
+    trusted application record; this store does not discover uses elsewhere.
+    Every open validates/backfills roles from all stored policies, including
+    spent outputs. The role migration is one transaction and never rewrites
+    the stored output policies, scripts or earlier transaction records.
+    """
     def __init__(self, database, network):
         self.network = _bytes(network, 'network domain', 32)
         self.db = sqlite3.connect(database, timeout=30, isolation_level=None)
         try:
             self.db.execute('PRAGMA journal_mode=WAL')
             self.db.execute('PRAGMA synchronous=FULL')
-            self.db.executescript('''
-                CREATE TABLE IF NOT EXISTS hs1_app_meta (id INTEGER PRIMARY KEY, network BLOB NOT NULL);
-                CREATE TABLE IF NOT EXISTS hs1_app_outputs
-                  (outpoint BLOB PRIMARY KEY, value BLOB NOT NULL, policy BLOB NOT NULL,
-                   script BLOB NOT NULL, spent_by BLOB);
-                CREATE TABLE IF NOT EXISTS hs1_app_owner_keys
-                  (pk BLOB PRIMARY KEY, outpoint BLOB NOT NULL);
-                CREATE TABLE IF NOT EXISTS hs1_app_transactions
-                  (txid BLOB PRIMARY KEY, effects BLOB UNIQUE NOT NULL, registrations BLOB NOT NULL);
-            ''')
+            # executescript would implicitly commit a pending transaction.
+            # Execute each DDL statement separately so an invalid historical
+            # registry cannot leave a partly migrated schema or key ledger.
+            self.db.execute('BEGIN IMMEDIATE')
+            for statement in (
+                'CREATE TABLE IF NOT EXISTS hs1_app_meta (id INTEGER PRIMARY KEY, network BLOB NOT NULL)',
+                '''CREATE TABLE IF NOT EXISTS hs1_app_outputs
+                   (outpoint BLOB PRIMARY KEY, value BLOB NOT NULL, policy BLOB NOT NULL,
+                    script BLOB NOT NULL, spent_by BLOB)''',
+                '''CREATE TABLE IF NOT EXISTS hs1_app_owner_keys
+                   (pk BLOB PRIMARY KEY, outpoint BLOB NOT NULL)''',
+                '''CREATE TABLE IF NOT EXISTS hs1_app_transactions
+                   (txid BLOB PRIMARY KEY, effects BLOB UNIQUE NOT NULL, registrations BLOB NOT NULL)''',
+                '''CREATE TABLE IF NOT EXISTS hs1_app_key_roles
+                   (pk BLOB PRIMARY KEY, role TEXT NOT NULL, profile INTEGER NOT NULL,
+                    owner_outpoint BLOB, oracle_event BLOB, oracle_outcome BLOB,
+                    CHECK(role IN ('owner', 'oracle')),
+                    CHECK(profile IN (4, 9)),
+                    CHECK((role = 'owner' AND owner_outpoint IS NOT NULL
+                           AND oracle_event IS NULL AND oracle_outcome IS NULL)
+                       OR (role = 'oracle' AND owner_outpoint IS NULL
+                           AND oracle_event IS NOT NULL AND oracle_outcome IS NOT NULL)))''',
+            ):
+                self.db.execute(statement)
             self.db.execute('INSERT OR IGNORE INTO hs1_app_meta VALUES (1,?)', (self.network,))
             if self.db.execute('SELECT network FROM hs1_app_meta WHERE id=1').fetchone() != (self.network,):
                 raise ValueError('application database belongs to another network context')
+            self._backfill_key_roles()
+            self.db.execute('COMMIT')
         except BaseException:
+            if self.db.in_transaction:
+                self.db.execute('ROLLBACK')
             self.db.close()
             raise
 
@@ -382,8 +409,68 @@ class ApplicationStore:
         if self.db.in_transaction or self.db.isolation_level is not None:
             raise ValueError('idle autocommit connection required')
 
+    @staticmethod
+    def _policy_key_roles(descriptor, outpoint):
+        """Exact role tuples; oracle identity is not reduced to a digest."""
+        for leaf in policies.ordered_leaves(descriptor):
+            if type(leaf) is policies.Key:
+                yield leaf.public_key, ('owner', leaf.b, outpoint, None, None)
+            elif type(leaf) is policies.Oracle:
+                yield leaf.public_key, ('oracle', leaf.b, None, leaf.event, leaf.outcome)
+
+    def _backfill_key_roles(self):
+        """Validate all historical role claims before writing missing records."""
+        expected = {}
+        for outpoint, encoded in self.db.execute('SELECT outpoint,policy FROM hs1_app_outputs'):
+            if type(outpoint) is not bytes or len(outpoint) != 36:
+                raise ApplicationError('stored output has an invalid outpoint')
+            descriptor = policies.decode(encoded)
+            for public_key, role in self._policy_key_roles(descriptor, outpoint):
+                old = expected.get(public_key)
+                if old is not None and (old != role or role[0] != 'oracle'):
+                    raise sqlite3.IntegrityError('historical one-use key role conflict')
+                expected[public_key] = role
+
+        # The earlier owner-only ledger must agree with recorded policies.
+        # Never delete an unexplained reservation or reinterpret it as oracle
+        # authority. Missing consistent entries can be backfilled below.
+        for public_key, outpoint in self.db.execute('SELECT pk,outpoint FROM hs1_app_owner_keys'):
+            role = expected.get(public_key)
+            if role is None or role[0] != 'owner' or role[2] != outpoint:
+                raise sqlite3.IntegrityError('stored owner ledger conflicts with output history')
+
+        existing = {}
+        for row in self.db.execute('''SELECT pk,role,profile,owner_outpoint,oracle_event,oracle_outcome
+                                      FROM hs1_app_key_roles'''):
+            public_key, role = row[0], tuple(row[1:])
+            if expected.get(public_key) != role:
+                raise sqlite3.IntegrityError('stored key role ledger conflicts with output history')
+            existing[public_key] = role
+
+        for public_key, role in expected.items():
+            if public_key not in existing:
+                self.db.execute('INSERT INTO hs1_app_key_roles VALUES (?,?,?,?,?,?)',
+                                (public_key, *role))
+            if role[0] == 'owner':
+                self.db.execute('INSERT OR IGNORE INTO hs1_app_owner_keys VALUES (?,?)',
+                                (public_key, role[2]))
+
+    def _claim_key_roles(self, descriptor, outpoint):
+        """Called only within the registering/accepting write transaction."""
+        if not self.db.in_transaction:
+            raise ApplicationError('key role claims require an active transaction')
+        for public_key, role in self._policy_key_roles(descriptor, outpoint):
+            old = self.db.execute('''SELECT role,profile,owner_outpoint,oracle_event,oracle_outcome
+                                     FROM hs1_app_key_roles WHERE pk=?''', (public_key,)).fetchone()
+            if old is None:
+                self.db.execute('INSERT INTO hs1_app_key_roles VALUES (?,?,?,?,?,?)',
+                                (public_key, *role))
+            elif role[0] != 'oracle' or old != role:
+                raise sqlite3.IntegrityError('one-use key role conflict')
+
     def _insert_coin(self, coin, script):
         encoded = policies.encode(coin.policy)
+        self._claim_key_roles(coin.policy, coin.outpoint.encode())
         for leaf in policies.ordered_leaves(coin.policy):
             if type(leaf) is policies.Key:
                 self.db.execute('INSERT INTO hs1_app_owner_keys VALUES (?,?)',

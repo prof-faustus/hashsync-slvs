@@ -25,6 +25,8 @@ The application now includes a private deterministic key hierarchy, durable one-
 
 Separate outputs have independently allocated keys. Releasing A and B's signatures for one output does not authorise another. Alternative branches spending the same outpoint are different from independently funded outputs: the application accepts one spend atomically. One oracle attestation may be copied into multiple independently authorised contracts without producing a second signature under the oracle key.
 
+The application registry now enforces key roles across its entire recorded output history. An owner key cannot become an oracle or own a second output. An oracle key can recur only for the exact same profile, event and outcome. Database migration validates historical records and fails atomically on conflicts. These guards cover trusted application registrations; they do not discover use elsewhere or protect a copied secret. [Role tests](tests_key_roles.py) · [Protected-signer design and remaining deployment requirement](docs/ONE_USE_AUTHORITY.md).
+
 ```sh
 python examples/contracts_workflow.py
 ```
@@ -99,6 +101,7 @@ python -m unittest tests_wallet tests_policy tests_policy_script tests_contract_
 python -O -m unittest tests_wallet tests_policy tests_policy_script tests_contract_application tests_identity_wallet redteam.test_contract_attacks -v
 python examples/contracts_workflow.py
 python -m unittest tests_native_binding -v
+python -m unittest tests_key_roles -v
 ```
 
 The [HS1 local test receipt](redteam/hs1-checks.json) binds the checks to exact source hashes. The original SLVS regression commands are also retained in [CI](.github/workflows/ci.yml). Their success does not substitute for the HS1 checks.

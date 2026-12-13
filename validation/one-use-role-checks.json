@@ -1,0 +1,22 @@
+{
+  "scope": "Application-local cross-output owner/oracle roles; no deployed rollback or cloning resistance claim.",
+  "native_binding_parent_commit": "cebb0650f5fe903c72c6aec6d541ef70dfcbf0bf",
+  "command": "python -m unittest tests_key_roles tests_contract_application tests_native_binding -q",
+  "tests_run": 40,
+  "passed": true,
+  "native_followup": {
+    "cases": 160,
+    "all_validity_expectations_met": true,
+    "all_native_digest_expectations_met": true,
+    "receipt": "native_validation/local_validation_summary.json"
+  },
+  "review": "Separate read-only review found no blocking issue in migration, retained historical roles, exact oracle matching or registration/acceptance atomicity.",
+  "remaining": "Identify and integrate a protected authoritative signer whose secrets, one-use history and active execution are outside wallet restore/clone control. Recommendations 3\u20137 remain queued.",
+  "sha256": {
+    "hashsync_application.py": "20bfc6775a2785670c2a0667728c708153fb2c49ee7a97f4c9b59f62108e98f5",
+    "tests_key_roles.py": "cb15f65a585dafcc5dd85719bdd49fe2f63b263c839423810193c66dc57a7900",
+    "docs/ONE_USE_AUTHORITY.md": "7e1a0828deb13eee6f4e136c8183e50ab15aa4557ddd9604432e099bc88230cb",
+    "hashsync_wallet.py": "ce67b041baa8902ee8a9f233a2e38a6bfe7b26e72b571be4fb6969df94bd29fe",
+    "hashsync_ots_state.py": "4a9a39da4b0a587e4416108d53af2322b61cff8e656f4ccead248817f0cd936e"
+  }
+}
