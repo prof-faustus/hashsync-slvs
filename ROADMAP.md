@@ -1,5 +1,9 @@
 # Development status
 
+## Ordered security implementation
+
+The requested sequence is recorded in [IMPLEMENTATION_SEQUENCE.md](docs/IMPLEMENTATION_SEQUENCE.md). Recommendation 1 has a completed pinned-source context audit and remains blocked under the combined native-binding, hash-only, no-ECDSA and existing-consensus constraints. See [NATIVE_BINDING_ASSESSMENT.md](docs/NATIVE_BINDING_ASSESSMENT.md). Recommendations 2–7 have not been started in this sequence.
+
 ## Hierarchy and contract integration
 
 Implemented after the kilobyte core:

@@ -1,0 +1,70 @@
+{
+  "schema": "hashsync-native-context-assessment-v1",
+  "review_date": "2026-12-13",
+  "project_base": "85b8fab4b070beb93718b61d329c01a310d253e5",
+  "upstream_repository": "bitcoin-sv/bitcoin-sv",
+  "upstream_commit": "6504a3aff65ba97c0f6c80962b033e35ecbfed4b",
+  "method": "Static source inspection of opcode and transaction-checker data flow",
+  "runtime_execution_performed": false,
+  "native_binding_implemented": false,
+  "recommendation_1_status": "blocked_under_current_constraints",
+  "later_recommendations_started": false,
+  "source_files": [
+    {
+      "path": "src/script/interpreter.cpp",
+      "git_blob_sha": "dfcd2a2b061400a5eafdfd8bab242e935ed72acf",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/interpreter.cpp",
+      "sha256": "faa8a53c33cecd29f519daf7066fe85b3c0aa7c9ae287991e254be98bd7aa9a6",
+      "size_bytes": 97975
+    },
+    {
+      "path": "src/script/interpreter.h",
+      "git_blob_sha": "e9db3683372cb4cdb83ea51669ef069a17671296",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/interpreter.h",
+      "sha256": "e1b1ee4f2b70884ebde51da6d46088346053edfd9512d753de7c69b4f6558a7a",
+      "size_bytes": 8373
+    },
+    {
+      "path": "src/script/script.h",
+      "git_blob_sha": "b73b27834e14641176bda4c8cf2ceae98e650c67",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/script.h",
+      "sha256": "6539a6ac912351b9cc8aaaaa08962ac51ed2df824c4578aab7fdafd03e250c39",
+      "size_bytes": 11763
+    },
+    {
+      "path": "src/script/opcodes.h",
+      "git_blob_sha": "22adf7046f1bfb8dd1d29c224121925804680789",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/opcodes.h",
+      "sha256": "24752acc19e1da283e761a115647bcbb21abb56eda2e52d63bf9b861d2e91e1c",
+      "size_bytes": 3564
+    },
+    {
+      "path": "src/script/script_flags.h",
+      "git_blob_sha": "399728e801d8af369e92a0b1db9b3b67999bd72f",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/script_flags.h",
+      "sha256": "e15efdf67691b59ad471ade8aa074f265ffd84d7219da31bbc8856fe535d3a3c",
+      "size_bytes": 5795
+    },
+    {
+      "path": "src/script/sighashtype.h",
+      "git_blob_sha": "ef668dbab124565bc32f1a1a7a496d4ff7289ac4",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/script/sighashtype.h",
+      "sha256": "95f1568fb06240162b753362c029b95a25d9efe8d74e031db776d4886cb2a352",
+      "size_bytes": 3179
+    },
+    {
+      "path": "src/primitives/transaction.h",
+      "git_blob_sha": "38516745ff8e95eceda775ea1b40074509d1eb66",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/primitives/transaction.h",
+      "sha256": "82e1f3753f1aaaa71075ff2a34817c79c27fa67820d7de0279a93f1ebfac66fc",
+      "size_bytes": 12151
+    },
+    {
+      "path": "src/protocol_era.h",
+      "git_blob_sha": "a614d54945fc1a0f951eb373f8a52a935a1ec302",
+      "url": "https://github.com/bitcoin-sv/bitcoin-sv/blob/6504a3aff65ba97c0f6c80962b033e35ecbfed4b/src/protocol_era.h",
+      "sha256": "9c827a117a00d1b8dfc8de867b3cbd0ee77c8ffcb3929e6ab1d4edb60a490ff7",
+      "size_bytes": 1722
+    }
+  ]
+}
