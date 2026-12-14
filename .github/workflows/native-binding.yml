@@ -29,6 +29,8 @@ jobs:
         run: |
           python3 native_validation/generate_vectors.py > "$RUNNER_TEMP/native-vectors.jsonl"
           python3 native_validation/generate_vectors.py --policy-flags >> "$RUNNER_TEMP/native-vectors.jsonl"
+          python3 examples/authority_workflow.py --vectors >> "$RUNNER_TEMP/native-vectors.jsonl"
+          python3 examples/authority_workflow.py --vectors --policy-flags >> "$RUNNER_TEMP/native-vectors.jsonl"
       - name: Validate with native BSV interpreter
         run: |
           "$RUNNER_TEMP/hashsync-native-build/hashsync_native_check" \

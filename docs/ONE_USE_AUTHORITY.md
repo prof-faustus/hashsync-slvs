@@ -2,13 +2,15 @@
 
 ## Current status and scope
 
-**Recommendation 2 is not complete.** The project has local one-use persistence and separate key-role guards. It does not yet have an identified, deployed signing authority whose state and execution are protected against wallet rollback or cloning.
+**Recommendation 2 is not complete.** The project has local one-use persistence, application key-role guards, and a reference authority-owned signer with a public-data client interface. It does not yet have an identified, deployed signing authority whose state and execution are protected against wallet rollback or cloning.
+
+The software implementation and its verification are described in [AUTHORITY_REFERENCE.md](AUTHORITY_REFERENCE.md). It fixes owner/oracle roles, binds native funding after allocation, validates signing requests inside the authority, reserves before computation and persists before result release. Its trusted-principal core and in-process transport are explicitly reference interfaces, not deployed authentication or process isolation. The authority still needs a selected deployment with the protection boundary specified below.
 
 `Wallet` in [`hashsync_wallet.py`](../hashsync_wallet.py) and `Store` in [`hashsync_ots_state.py`](../hashsync_ots_state.py) remain **local-only** controls. Their SQLite reservations protect the normal API against repeated signing and concurrent connections sharing that database. They do not make restored database copies, copied hierarchy secrets, or cloned process state safe.
 
 Cross-output owner/oracle role guards address a different requirement: preventing an operational signing key from being assigned conflicting roles or output contexts. Those guards do not prevent a copied signing secret from being used again and do not replace authoritative consumption state.
 
-This document specifies the deployment boundary and API needed to finish recommendation 2. No external target satisfying that boundary is currently available in the inspected environment. The user must identify the intended target before its deployment and protection can be validated. Recommendations 3–7 remain outside this work.
+This document specifies the deployment boundary and API needed to finish recommendation 2. No external target satisfying that boundary is currently available in the inspected environment. The intended target must be identified before its deployment and protection can be validated. Recommendations 3–7 remain outside this work.
 
 ## Required boundary
 
@@ -42,17 +44,21 @@ Hierarchy allocation belongs to the authority as well. A restored client allocat
 
 New protected keys should originate inside the chosen authority boundary. Importing a previously exportable seed does not establish that every other copy has disappeared. Migration of existing keys therefore requires an explicit statement of what copies may still exist and which guarantees can be applied to them. This document does not claim retroactive protection for existing exported hierarchy secrets.
 
-## Proposed key-handle API
+## Key-handle API and deployment contract
 
-The following is a required interface, not a claim that these operations are already deployed:
+The following is the required interface. The reference software implements owner/oracle handling; no remote protected service is claimed:
 
 | Operation | Required semantics |
 |---|---|
 | `allocate(scope, prefix, role, context)` | Atomically allocate an unused key handle/public key and fix its role/context. The authority owns the allocation counter and uniqueness checks. |
 | `describe(key_handle)` | Return the public descriptor and immutable binding. Never export signing material. |
+| `bind_native(key_handle, coin, observed_locking_script)` | Fix an owner's native funding context after its public key has been allocated and the funding outpoint is known. Exact repeats are idempotent; a different context is rejected. |
+| `bind_oracle(key_handle, event, outcome)` | Fix the exact oracle statement before any signature computation. |
 | `sign_once(key_handle, message, attempt_id)` | Validate the complete request, durably consume the key, compute at most one fresh signature, verify it, persist it, and only then return it. |
 | `status(key_handle)` | Return authoritative state without granting permission to sign. Local cached state cannot override it. |
 | `recover_signature(key_handle, message, attempt_id)` | Return only the exact already-persisted signature for the exact recorded request. Never call the signer or derive a new nonce. |
+
+The reference core takes the already-authenticated principal explicitly; a deployed transport must supply that identity from its authenticated session. Allocation fixes the owner role and allocation context, while `bind_native` fixes the later-known outpoint, amount, network and policy. Matching supplied locking-script bytes does not independently establish live funding or an unspent output.
 
 The service must authenticate and authorise the client for the selected handle. Handles must not be accepted as bearer permission merely because they are known. The selected transport and client-authentication mechanism are deployment details still requiring identification.
 

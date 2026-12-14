@@ -40,3 +40,6 @@ jobs:
       - run: python -m unittest tests_native_binding -v
       - run: python -m unittest tests_key_roles -v
       - run: python -O -m unittest tests_key_roles -v
+      - run: python -m unittest tests_authority tests_authority_client -v
+      - run: python -O -m unittest tests_authority tests_authority_client -v
+      - run: python examples/authority_workflow.py

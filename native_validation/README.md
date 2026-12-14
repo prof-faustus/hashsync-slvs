@@ -45,3 +45,28 @@ The generator and integration tests provide the project-specific fixtures. A suc
 The summary stores hashes of the complete generated fixture/result streams instead of duplicating signature witnesses in the repository. The generated fixtures are deterministic public test data. Timing fields in result streams vary between executions.
 
 The single-owner sample sizes use one input and one 1-byte `OP_TRUE` output. Recreating an HS1-protected output also adds its new locking script to the spending transaction. The previous locking script is charged in the earlier funding transaction and is not part of the spending transaction bytes.
+
+## Authority/client integration
+
+The reference authority workflow adds ten valid transaction scenarios: owner,
+AND, OR and two independently authorised outputs sharing one saved oracle
+attestation, in both HS1 profiles. The example restores public client state and
+checks exact saved-result recovery before serialising the transaction.
+
+```sh
+python examples/authority_workflow.py --vectors > authority-vectors.jsonl
+python examples/authority_workflow.py --vectors --policy-flags >> authority-vectors.jsonl
+/tmp/hashsync-native-build/hashsync_native_check < authority-vectors.jsonl > authority-results.jsonl
+```
+
+The two eras and two flag modes give forty authority integration configurations.
+These fixtures use fresh disposable random signing material, so their raw bytes
+vary between runs while scenario semantics and script sizes remain fixed.
+The [authority validation receipt](../validation/authority-reference-checks.json)
+records the exact streams, implementation hashes and measured outcomes for the
+local run. The CI workflow validates the original 160 configurations and these
+40 additional configurations together.
+
+This verifies the reference authority/client's integration with native Script;
+it does not demonstrate a protected service deployment, remote authentication,
+live funding or full-node transaction acceptance.

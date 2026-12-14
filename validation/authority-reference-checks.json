@@ -1,0 +1,309 @@
+{
+  "base_commit": "0e481611dc4662653155fadba1c9d8b3064eb046",
+  "code_review": {
+    "blocking_findings_remaining": 0,
+    "independent_test_command": "python -m unittest tests_authority tests_authority_client -v",
+    "independent_tests_passed": 32,
+    "resolved": [
+      "Role claims can only bind the selected authorised handle",
+      "Reject ephemeral SQLite filenames and URI modes"
+    ],
+    "reviewed_source_sha256": {
+      "hashsync_authority.py": "c79d57f7c9d60ae04e895421c541081b8437098ebbb08a89fd4f102a9ef9a28b",
+      "hashsync_authority_client.py": "b45b96e9e2731ae0ebcb8a264aab4737bc418495eda638ee3bda13808d7e5463"
+    },
+    "scope": "Separate in-session defensive source review of authority/client implementation; not the queued independent cryptographic review"
+  },
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "tests_authority",
+        "tests_authority_client",
+        "tests_key_roles",
+        "tests_native_binding",
+        "-v"
+      ],
+      "elapsed_seconds": 3.058,
+      "exit_code": 0,
+      "name": "focused-normal",
+      "stderr_sha256": "34f7d8f1c35ba97374ab0ad7c841882c03e84a07803b872e2346e81ea23a42cf",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 60
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "-m",
+        "unittest",
+        "tests_authority",
+        "tests_authority_client",
+        "-v"
+      ],
+      "elapsed_seconds": 1.139,
+      "exit_code": 0,
+      "name": "focused-optimised",
+      "stderr_sha256": "3791a55840432412fa0091b2904c57fbb2e21086f296a98e076caa470d84f11a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": 32
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "examples/authority_workflow.py"
+      ],
+      "elapsed_seconds": 1.088,
+      "exit_code": 0,
+      "name": "authority-example",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "85f3f2a9b0e9fbb511d921346704b952aecacbe32dd7427433542ce802a3ddd6"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "examples/authority_workflow.py",
+        "--vectors"
+      ],
+      "elapsed_seconds": 1.475,
+      "exit_code": 0,
+      "name": "authority-vectors-false",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4a299ce77dad6837587fd057994d8ff1c5e81361a6df7c1bf8236ce2d323749e"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "examples/authority_workflow.py",
+        "--vectors",
+        "--policy-flags"
+      ],
+      "elapsed_seconds": 1.435,
+      "exit_code": 0,
+      "name": "authority-vectors-true",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "86833bfaf646f75a9f9bb6c7d9dcec122f76c81ea2c8c6ae682818a0d2365cce"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_validation/generate_vectors.py"
+      ],
+      "elapsed_seconds": 0.811,
+      "exit_code": 0,
+      "name": "baseline-vectors-false",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1b323d784df5bbb77a35d74ebe0e8d28c2eb49bef97e35d099e333996a7157ac"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_validation/generate_vectors.py",
+        "--policy-flags"
+      ],
+      "elapsed_seconds": 0.808,
+      "exit_code": 0,
+      "name": "baseline-vectors-true",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "061716d003ee30c27f64c17d879d5067f67bf43be88005306bb7e90bb875811c"
+    },
+    {
+      "command": [
+        "/workspace/scratch/b38ff7b68715/native-build/hashsync_native_check"
+      ],
+      "elapsed_seconds": 0.309,
+      "exit_code": 0,
+      "name": "authority-native",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "836cc79d915a3c113c90c08e308fccf2948ffd71c0f4e12e9a1779fce9ab2fca"
+    },
+    {
+      "command": [
+        "/workspace/scratch/b38ff7b68715/native-build/hashsync_native_check"
+      ],
+      "elapsed_seconds": 0.436,
+      "exit_code": 0,
+      "name": "baseline-native",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4977ebe8718b7e01871a399e48eb20d8bac69529c1c9439ac2e4fd6ecb0a5e34"
+    }
+  ],
+  "date": "2026-12-14",
+  "native_binary_sha256": "327578dc6877dd41145d7745f6cbb6cd145d6707b6e92b65015500b95cd486bb",
+  "native_results": {
+    "authority-native": {
+      "configurations": 40,
+      "expected_verdicts_passed": 40,
+      "independent_digest_comparisons_passed": 40,
+      "input_sha256": "233deabc514588a24f199b62be6718a4ea0dd1131cfd3a37da898cc6f25482c7",
+      "invalid_rejected": 0,
+      "results_sha256": "836cc79d915a3c113c90c08e308fccf2948ffd71c0f4e12e9a1779fce9ab2fca",
+      "upstream_commits": [
+        "6504a3aff65ba97c0f6c80962b033e35ecbfed4b"
+      ],
+      "valid_accepted": 40
+    },
+    "baseline-native": {
+      "configurations": 160,
+      "expected_verdicts_passed": 160,
+      "independent_digest_comparisons_passed": 160,
+      "input_sha256": "de802a5bb185f9c27c97ea0e94f764a9d4c8bb827e7e8242fbb8efa49d9de906",
+      "invalid_rejected": 92,
+      "results_sha256": "4977ebe8718b7e01871a399e48eb20d8bac69529c1c9439ac2e4fd6ecb0a5e34",
+      "upstream_commits": [
+        "6504a3aff65ba97c0f6c80962b033e35ecbfed4b"
+      ],
+      "valid_accepted": 68
+    }
+  },
+  "protected_deployment_verified": false,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "remaining": [
+    "Selected service/device and authentication",
+    "Authority secret, state and active-execution protection",
+    "Deployment durability/failover validation"
+  ],
+  "scope": "Reference authority and client software; no protected deployment, live funding or broadcast",
+  "tested_source_sha256": {
+    "examples/authority_workflow.py": "49f05423be2abe2d1a48b1c436920465e3f7e59f57fe4a710bf08dc5b868e393",
+    "hashsync_application.py": "20bfc6775a2785670c2a0667728c708153fb2c49ee7a97f4c9b59f62108e98f5",
+    "hashsync_authority.py": "c79d57f7c9d60ae04e895421c541081b8437098ebbb08a89fd4f102a9ef9a28b",
+    "hashsync_authority_client.py": "b45b96e9e2731ae0ebcb8a264aab4737bc418495eda638ee3bda13808d7e5463",
+    "hashsync_native.py": "a50f942304a61be652622f61b9936e98534180d1f121398e75efe425d4c3e6db",
+    "hashsync_ots.py": "9b886c3c4e35a45bd86215c198b6142ea6e4e0077f9f69bd0f5fcfb4e5ccffe8",
+    "hashsync_policy.py": "c8c01739617edff10a5dc7fed5ebff9a294839276ad11eac6cb4eeddece7dc49",
+    "hashsync_wallet.py": "ce67b041baa8902ee8a9f233a2e38a6bfe7b26e72b571be4fb6969df94bd29fe",
+    "native_validation/check.cpp": "f170ae54a12f830f85535183c021699f2505713ab6a0adeb5b5adacb5830965e",
+    "native_validation/generate_vectors.py": "60be5eb8da0fa033cc06a2df0e76616997bde9a0b281f531fc0beaa878b1c571",
+    "tests_authority.py": "a9b61c3ddc92060f2365512831aac2b7be0cbabd01f897deec547592f24698c9",
+    "tests_authority_client.py": "c8c81befb140933eaa2a8c5edf22399836df6dcf888d618f0b8f7e7cede5a3bf"
+  },
+  "workflow_receipt": {
+    "deployment_protected": false,
+    "fixtures": [
+      {
+        "case": "single-owner",
+        "complete_transaction_bytes": 9496,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          2176
+        ],
+        "profile": "HS1-4",
+        "successor_locking_script_bytes": 6939,
+        "unlocking_script_bytes": 2493
+      },
+      {
+        "case": "two-owner-and",
+        "complete_transaction_bytes": 11676,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          2176,
+          2176
+        ],
+        "profile": "HS1-4",
+        "successor_locking_script_bytes": 6939,
+        "unlocking_script_bytes": 4673
+      },
+      {
+        "case": "two-owner-or",
+        "complete_transaction_bytes": 9497,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          2176
+        ],
+        "profile": "HS1-4",
+        "successor_locking_script_bytes": 6939,
+        "unlocking_script_bytes": 2494
+      },
+      {
+        "case": "oracle-copy-1",
+        "complete_transaction_bytes": 11676,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          2176
+        ],
+        "profile": "HS1-4",
+        "successor_locking_script_bytes": 6939,
+        "unlocking_script_bytes": 4673
+      },
+      {
+        "case": "oracle-copy-2",
+        "complete_transaction_bytes": 11676,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          2176
+        ],
+        "profile": "HS1-4",
+        "successor_locking_script_bytes": 6939,
+        "unlocking_script_bytes": 4673
+      },
+      {
+        "case": "single-owner",
+        "complete_transaction_bytes": 22669,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          1024
+        ],
+        "profile": "HS1-9",
+        "successor_locking_script_bytes": 21264,
+        "unlocking_script_bytes": 1341
+      },
+      {
+        "case": "two-owner-and",
+        "complete_transaction_bytes": 23697,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          1024,
+          1024
+        ],
+        "profile": "HS1-9",
+        "successor_locking_script_bytes": 21264,
+        "unlocking_script_bytes": 2369
+      },
+      {
+        "case": "two-owner-or",
+        "complete_transaction_bytes": 22670,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          1024
+        ],
+        "profile": "HS1-9",
+        "successor_locking_script_bytes": 21264,
+        "unlocking_script_bytes": 1342
+      },
+      {
+        "case": "oracle-copy-1",
+        "complete_transaction_bytes": 23697,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          1024
+        ],
+        "profile": "HS1-9",
+        "successor_locking_script_bytes": 21264,
+        "unlocking_script_bytes": 2369
+      },
+      {
+        "case": "oracle-copy-2",
+        "complete_transaction_bytes": 23697,
+        "exact_result_recovery": true,
+        "owner_signature_bytes": [
+          1024
+        ],
+        "profile": "HS1-9",
+        "successor_locking_script_bytes": 21264,
+        "unlocking_script_bytes": 2369
+      }
+    ],
+    "native_interpreter_executed_by_this_example": false,
+    "notes": [
+      "No transactions were funded or broadcast.",
+      "No secret material or private descriptors are printed.",
+      "The in-process transport is not authentication or process isolation.",
+      "Run --vectors through the pinned native harness for Script execution evidence."
+    ],
+    "scope": "Synthetic one-use authority interface and native transaction construction",
+    "status": "reference-client-workflow-passed"
+  }
+}

@@ -39,6 +39,34 @@ Identity certificates remain off-chain, and the wallet emits no common master-ke
 
 ## Current implementation: kilobyte profiles
 
+### Authority-owned signing checkpoint
+
+The reference authority now owns key allocation, immutable owner/oracle roles,
+native funding binding, one-use consumption and exact saved-signature recovery.
+The client works with public descriptors and opaque handles. Native owner
+preflight is enforced inside the authority, and oracle keys are restricted to
+their fixed event/outcome statement. A native owner is allocated before funding
+and bound to its final outpoint afterwards; this binding never grants another
+signing allowance.
+
+The client verifies returned signatures and has no local signing fallback.
+The in-process transport is a test fixture, not an authenticated remote service
+or protected hardware. Deployment protection against authority rollback,
+cloning and secret export remains incomplete. The HS1 wire format and native
+successor transaction sizes are unchanged. [Reference implementation and checks](docs/AUTHORITY_REFERENCE.md).
+
+The authority/client checkpoint passed 32 focused tests in both normal and
+optimised Python, plus 40 new configurations in the real native interpreter.
+The existing 160 native configurations also passed again, giving 200 expected
+verdicts and 200 independent digest matches. [Recorded validation](validation/authority-reference-checks.json).
+
+```sh
+python -m unittest tests_authority tests_authority_client -v
+python examples/authority_workflow.py
+```
+
+### Signature and verifier profiles
+
 The earlier SLVS transcript construction missed the required size budget. HS1 replaces that development path with a one-use hash-chain signature, a checksum that prevents forward-only changes to the signed digest, and a compact Script verifier. The old implementation remains available to reproduce its tests and history.
 
 | Measured component | HS1-4: smaller complete transaction | HS1-9: 1 KiB signature |
@@ -102,6 +130,9 @@ python -O -m unittest tests_wallet tests_policy tests_policy_script tests_contra
 python examples/contracts_workflow.py
 python -m unittest tests_native_binding -v
 python -m unittest tests_key_roles -v
+python -m unittest tests_authority tests_authority_client -v
+python -O -m unittest tests_authority tests_authority_client -v
+python examples/authority_workflow.py
 ```
 
 The [HS1 local test receipt](redteam/hs1-checks.json) binds the checks to exact source hashes. The original SLVS regression commands are also retained in [CI](.github/workflows/ci.yml). Their success does not substitute for the HS1 checks.
@@ -114,6 +145,8 @@ The [HS1 local test receipt](redteam/hs1-checks.json) binds the checks to exact 
 | [hashsync_ots_script.py](hashsync_ots_script.py) | Native-opcode fixed-key and diagnostic dynamic-key verifiers |
 | [hashsync_ots_state.py](hashsync_ots_state.py) | Durable one-use reservations, Merkle events, rolling Script and private identity |
 | [hashsync_wallet.py](hashsync_wallet.py) | Scoped private hierarchy, atomic key allocation and exact saved-signature recovery |
+| [hashsync_authority.py](hashsync_authority.py) | Reference authority owning allocation, typed binding, signing and persisted recovery |
+| [hashsync_authority_client.py](hashsync_authority_client.py) | Public-descriptor client adapter and explicitly in-process test transport |
 | [hashsync_policy.py](hashsync_policy.py) | Canonical AND/OR/threshold policies and hash/oracle/refund/payout conditions |
 | [hashsync_policy_script.py](hashsync_policy_script.py) | Ordinary-opcode policy compiler and local execution |
 | [hashsync_application.py](hashsync_application.py) | Strict transaction parser, observed-effects authorisation and local output registry |
