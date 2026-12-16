@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m unittest tests_local -v
+      - run: python -O -m unittest tests_local -v
       - run: python tests_vm.py
       - run: python -O tests_vm.py
       - run: python tests.py

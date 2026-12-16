@@ -199,3 +199,27 @@ client; it is separate from recommendation seven's cryptographic review.
 Passing these checks demonstrates the measured software behaviour, not remote
 authentication, anti-rollback hardware, live funding, full-node transaction
 admission or a completed cryptographic security reduction.
+
+## Separate Linux processes
+
+[hashsync_local.py](../hashsync_local.py) implements the wallet transport over
+a Linux Unix-domain stream socket. The server takes a pre-bound listening
+socket and a fixed mapping from client UIDs to stable principal bytes.
+The wallet pins the listener UID. Both checks use SO_PEERCRED. Keep the
+listener in a protected directory and create it as the expected service user.
+Use a shared UID namespace with mapped accounts. Never reassign a client UID
+without revoking its mapping. Every process under an authorised UID can act
+as that principal. The socket authenticates the connecting process at connection
+time. Do not pass connected descriptors to other processes.
+
+The service serialises calls. One request uses one length-prefixed JSON array
+with hexadecimal byte fields, up to 8 MiB including encoding. A timeout or
+disconnect can leave a committed signature. Recover with the original message,
+handle and attempt ID. Never automatically resubmit a signing operation.
+
+Run `python -m unittest tests_local -v` on Linux. The disposable example in
+[tests_local.py](../tests_local.py) starts a separate process with a public
+test seed. It uses the same OS account for both processes. A restart reopens
+the current database. These checks cannot demonstrate separate-account
+secret protection, rollback resistance of the database, or failover fencing.
+No private seed travels in the protocol. Production deployment remains open.
